@@ -4,6 +4,7 @@ import SourceLink from "../SourceLink.astro";
 import { groupLabel, kindLabel, pick, ui } from "../../i18n/ui";
 import { localePath } from "../../lib/urls";
 import { villageBySlug, villagesInGroup } from "../../data/villages";
+import { FOLDERS, folderLabel, googleUrl, osmUrl, placesForSlug } from "../../data/places";
 import type { Lang } from "../../data/types";
 
 interface Props { lang: Lang; slug: string; }
@@ -13,6 +14,7 @@ if (!village) throw new Error(`Unknown village ${slug}`);
 const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
 const siblings = villagesInGroup(village.group);
 const path = `/villages/${village.slug}/`;
+const here = placesForSlug(village.slug);
 ---
 <Base lang={lang} title={t(village.name)} description={t(village.lead)} path={path}>
   <div class="wrap">
@@ -46,6 +48,35 @@ const path = `/villages/${village.slug}/`;
           ))}
         </section>
       ))}
+      <section id="places">
+        <h2>{t(ui.inVillage)}</h2>
+        <p><a href={localePath(lang, "/map/")}>{t(ui.allOnMap)}</a></p>
+        {here.length === 0 ? (
+          <p>{t(ui.inVillageEmpty)}</p>
+        ) : (
+          FOLDERS.map((folder) => {
+            const items = here.filter((place) => place.folder === folder);
+            if (!items.length) return null;
+            return (
+              <div class="place-block">
+                <h3>{t(folderLabel[folder])}</h3>
+                <ul class="place-list">
+                  {items.map((place) => (
+                    <li>
+                      <strong>{place.name}</strong>
+                      {place.address ? <div class="meta">{place.address}</div> : null}
+                      <div class="place-links">
+                        <a href={osmUrl(place.lat, place.lon)}>{t(ui.onMap)}</a>
+                        <a href={googleUrl(place.lat, place.lon)}>{t(ui.googleMaps)}</a>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })
+        )}
+      </section>
       <section id="video">
         <h2>{t(ui.video)}</h2>
         {village.videos.length === 0 ? (

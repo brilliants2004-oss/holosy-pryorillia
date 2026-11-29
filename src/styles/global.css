@@ -217,6 +217,24 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 0.6rem; }
 .site-footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding: 1.4rem 0 2rem; color: var(--muted); }
 .site-footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .top { color: var(--muted); }
+.map-shell { display: grid; grid-template-columns: 240px 1fr; gap: 1rem; align-items: start; }
+#map { height: min(72vh, 760px); min-height: 420px; border-radius: 16px; border: 1px solid var(--line); background: #d7e2dc; }
+.layers { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 0.8rem 0.9rem; }
+.layers legend { font-family: var(--serif); font-weight: 600; padding: 0 0.2rem; }
+.layers label { display: flex; gap: 0.45rem; align-items: center; margin: 0.35rem 0; cursor: pointer; }
+.swatch { width: 0.75rem; height: 0.75rem; border-radius: 99px; flex: none; }
+.place-block { margin: 1rem 0 1.4rem; }
+.place-block h3 { margin-bottom: 0.4rem; }
+.place-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+.place-list li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0.65rem 0.8rem; }
+.place-list strong { font-family: var(--serif); font-weight: 600; }
+.place-links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.25rem; }
+.leaflet-popup-content { margin: 0.7rem 0.8rem; line-height: 1.4; }
+.leaflet-popup-content a { font-weight: 600; }
+@media (max-width: 860px) {
+  .map-shell { grid-template-columns: 1fr; }
+  #map { min-height: 360px; height: 62vh; }
+}
 
 @media (max-width: 860px) {
   .brand small { display: none; }

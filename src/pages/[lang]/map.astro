@@ -1,0 +1,9 @@
+---
+import MapPage from "../../components/pages/MapPage.astro";
+import type { Lang } from "../../data/types";
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "nl" } }];
+}
+const { lang } = Astro.params;
+---
+<MapPage lang={lang as Lang} />
