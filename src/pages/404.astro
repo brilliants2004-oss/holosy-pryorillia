@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import { pick, ui } from "../i18n/ui";
+import { localePath } from "../lib/urls";
+---
+<Base lang="uk" title={pick(ui.notFound, "uk")} description={pick(ui.notFoundLead, "uk")} path="/404/">
+  <div class="wrap">
+    <h1>{pick(ui.notFound, "uk")}</h1>
+    <p>{pick(ui.notFoundLead, "uk")}</p>
+    <p><a class="btn" href={localePath("uk", "/villages/")}>{pick(ui.villages, "uk")}</a></p>
+  </div>
+</Base>

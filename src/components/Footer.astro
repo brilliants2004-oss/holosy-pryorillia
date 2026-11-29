@@ -1,0 +1,12 @@
+---
+import { pick, ui } from "../i18n/ui";
+import type { Lang } from "../data/types";
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <p>{pick(ui.factsNote, lang)}</p>
+    <p><a href="https://www.youtube.com/@golosi.prioryllia">{pick(ui.watchChannel, lang)}</a></p>
+  </div>
+</footer>

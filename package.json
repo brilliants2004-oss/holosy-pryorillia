@@ -1,0 +1,19 @@
+{
+  "name": "golosi-prioryllia",
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource/literata": "^5.2.8",
+    "@fontsource/source-sans-3": "^5.2.6",
+    "astro": "^7.4.13"
+  }
+}

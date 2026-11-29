@@ -1,0 +1,10 @@
+---
+import { SOURCES } from "../data/sources";
+import { pick, ui } from "../i18n/ui";
+import type { Lang } from "../data/types";
+interface Props { id: string; lang: Lang; }
+const { id, lang } = Astro.props;
+const source = SOURCES[id];
+if (!source) throw new Error(`Missing source ${id}`);
+---
+<a class="src" href={source.href}>{pick(ui.source, lang)}: {source.title}</a>

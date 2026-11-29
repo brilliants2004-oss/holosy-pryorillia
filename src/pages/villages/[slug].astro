@@ -1,0 +1,9 @@
+---
+import Village from "../../components/pages/Village.astro";
+import { villages } from "../../data/villages";
+export function getStaticPaths() {
+  return villages.map((village) => ({ params: { slug: village.slug } }));
+}
+const { slug } = Astro.params;
+---
+<Village lang="uk" slug={slug!} />

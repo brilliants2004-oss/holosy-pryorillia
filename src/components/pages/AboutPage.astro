@@ -1,0 +1,43 @@
+---
+import Base from "../../layouts/Base.astro";
+import { pick, ui } from "../../i18n/ui";
+import { localePath } from "../../lib/urls";
+import type { Lang } from "../../data/types";
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
+const copy = {
+  uk: {
+    p1: "«Голоси Приорілля» — відкритий сайт про села над Оріллю: колишні Царичанський і Петриківський краї, усі населені пункти Могилівської громади, Китайгород, Петриківку, а також Кобеляки й Красне на Полтавщині. Реєстрації немає.",
+    p2: "Кожне твердження на сторінках сіл має посилання на публічне джерело: Вікіпедію, енциклопедії, сайти громад, новини й офіційні довідки. Телефони взяті лише з відкритих карток закладів і установ. Якщо цифра в джерелах розходиться, на сторінці названі обидві і рік.",
+    p3: "Це не сайт сільської ради. Щоб запропонувати виправлення, напишіть на канал: додайте посилання на джерело. Окремий плейлист для кожного села з’явиться в розділі «Відео», коли канал його опублікує.",
+  },
+  en: {
+    p1: "«Голоси Приорілля» is an open site about the villages on the Oril: the former Tsarychanka and Petrykivka lands, every settlement of the Mohyliv community, Kytaihorod, Petrykivka, and Kobeliaky and Krasne in Poltava oblast. There is no registration.",
+    p2: "Every statement on a village page links to a public source: Wikipedia, encyclopedias, community sites, news and official notes. Phones come only from public cards of businesses and institutions. Where figures disagree, the page gives both, with the year.",
+    p3: "This is not a council website. To suggest a correction, write to the channel and add a link to a source. A playlist for each village will appear in the Video section when the channel publishes one.",
+  },
+  nl: {
+    p1: "«Голоси Приорілля» is een open site over de dorpen aan de Oril: de voormalige streken Tsarytsjanka en Petrykivka, alle plaatsen van de gemeente Mohyliv, Kytajhorod, Petrykivka, en Kobeljaky en Krasne in oblast Poltava. Er is geen registratie.",
+    p2: "Elke zin op een dorpspagina verwijst naar een openbare bron: Wikipedia, encyclopedieën, gemeentesites, nieuws en officiële nota's. Telefoonnummers komen alleen uit openbare kaarten van bedrijven en instellingen. Waar cijfers uiteenlopen, staan beide op de pagina, met het jaar.",
+    p3: "Dit is geen website van een gemeenteraad. Voor een verbetering schrijft u naar het kanaal, met een link naar een bron. Een afspeellijst per dorp verschijnt in de rubriek Video zodra het kanaal die publiceert.",
+  },
+}[lang];
+---
+<Base lang={lang} title={t(ui.about)} description={t(ui.aboutLead)} path="/about/">
+  <div class="wrap">
+    <h1>{t(ui.about)}</h1>
+    <p class="lede">{t(ui.aboutLead)}</p>
+    <p>{copy.p1}</p>
+    <p>{copy.p2}</p>
+    <p>{copy.p3}</p>
+    <h2>{t(ui.contact)}</h2>
+    <div class="video-list">
+      <a href="https://www.youtube.com/@golosi.prioryllia">YouTube · {t(ui.watchChannel)}</a>
+      <a href="https://mogylivskaotg.gov.ua/">mogylivskaotg.gov.ua</a>
+      <a href="https://tsarichanka-gromada.gov.ua/">tsarichanka-gromada.gov.ua</a>
+      <a href="https://lsilr.otg.dp.gov.ua">lsilr.otg.dp.gov.ua</a>
+      <a href={localePath(lang, "/sources/")}>{t(ui.sources)}</a>
+    </div>
+  </div>
+</Base>

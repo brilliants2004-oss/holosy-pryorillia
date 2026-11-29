@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import VillageBoard from "../VillageBoard.astro";
+import { pick, ui } from "../../i18n/ui";
+import { localePath } from "../../lib/urls";
+import { villages } from "../../data/villages";
+import type { Lang } from "../../data/types";
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
+---
+<Base lang={lang} title={t(ui.siteName)} description={t(ui.hero)} path="/">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="kicker">Дніпропетровщина · Полтавщина</p>
+        <h1>{t(ui.siteName)}</h1>
+        <p class="lede">{t(ui.hero)}</p>
+        <div class="actions">
+          <a class="btn" href={localePath(lang, "/villages/")}>{t(ui.choose)}</a>
+          <a class="btn ghost" href="https://www.youtube.com/@golosi.prioryllia">{t(ui.watchChannel)}</a>
+        </div>
+      </div>
+      <div class="river-card">
+        <svg viewBox="0 0 320 120" aria-hidden="true">
+          <path d="M0 78c28-22 46-22 74 0s48 22 76 0 48-22 74 0 46 22 76 0" fill="none" stroke="#f4efe6" stroke-width="2"></path>
+          <path d="M0 96c28-16 46-16 74 0s48 16 76 0 48-16 74 0 46 16 76 0" fill="none" stroke="#c4a574" stroke-width="1.4"></path>
+        </svg>
+        <p>{villages.length} · UA · EN · NL</p>
+      </div>
+    </section>
+    <p class="note">{t(ui.factsNote)}</p>
+    <section class="section">
+      <h2>{t(ui.choose)}</h2>
+      <p>{t(ui.chooseLead)}</p>
+      <VillageBoard lang={lang} />
+    </section>
+  </div>
+</Base>

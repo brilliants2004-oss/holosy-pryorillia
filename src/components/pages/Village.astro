@@ -1,0 +1,77 @@
+---
+import Base from "../../layouts/Base.astro";
+import SourceLink from "../SourceLink.astro";
+import { groupLabel, kindLabel, pick, ui } from "../../i18n/ui";
+import { localePath } from "../../lib/urls";
+import { villageBySlug, villagesInGroup } from "../../data/villages";
+import type { Lang } from "../../data/types";
+
+interface Props { lang: Lang; slug: string; }
+const { lang, slug } = Astro.props;
+const village = villageBySlug(slug);
+if (!village) throw new Error(`Unknown village ${slug}`);
+const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
+const siblings = villagesInGroup(village.group);
+const path = `/villages/${village.slug}/`;
+---
+<Base lang={lang} title={t(village.name)} description={t(village.lead)} path={path}>
+  <div class="wrap">
+    <p class="crumbs">
+      <a href={localePath(lang, "/")}>{t(ui.home)}</a>
+      · <a href={localePath(lang, "/villages/")}>{t(ui.villages)}</a>
+      · {t(groupLabel[village.group])}
+    </p>
+    <p class="kicker">{t(kindLabel[village.kind])} · {t(groupLabel[village.group])}</p>
+    <h1>{t(village.name)}</h1>
+    <p class="lede">{t(village.lead)}</p>
+    {village.kind === "quarter" && <p class="note">{t(ui.quarterNote)}</p>}
+    <div class="chips">
+      {village.chips.map((chip) => <span>{t(chip)}</span>)}
+    </div>
+    <nav class="switcher" aria-label={t(ui.also)}>
+      {siblings.map((item) => (
+        <a href={localePath(lang, `/villages/${item.slug}/`)} aria-current={item.slug === village.slug ? "page" : undefined}>
+          {t(item.name)}
+        </a>
+      ))}
+    </nav>
+    <div class="prose">
+      {village.sections.map((section) => (
+        <section id={section.id}>
+          <h2>{t(section.title)}</h2>
+          {section.items.map((item) => (
+            <p class="fact">
+              {t(item.text)} <SourceLink id={item.source} lang={lang} />
+            </p>
+          ))}
+        </section>
+      ))}
+      <section id="video">
+        <h2>{t(ui.video)}</h2>
+        {village.videos.length === 0 ? (
+          <p>{t(ui.videoEmpty)}</p>
+        ) : (
+          <>
+            <div class="video-list">
+              {village.videos.map((video) => (
+                <a href={video.href}>{t(video.title)}</a>
+              ))}
+            </div>
+            <p>{t(ui.videoMore)}</p>
+          </>
+        )}
+        <p><a class="btn" href="https://www.youtube.com/@golosi.prioryllia">{t(ui.watchChannel)}</a></p>
+      </section>
+      {village.links.length > 0 && (
+        <section>
+          <h2>{t(ui.related)}</h2>
+          <div class="video-list">
+            {village.links.map((item) => (
+              <a href={item.href.startsWith("/") ? localePath(lang, item.href) : item.href}>{t(item.label)}</a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </div>
+</Base>

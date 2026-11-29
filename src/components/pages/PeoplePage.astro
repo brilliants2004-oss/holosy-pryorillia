@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import SourceLink from "../SourceLink.astro";
+import { categoryLabel, pick, ui } from "../../i18n/ui";
+import { localePath } from "../../lib/urls";
+import { people } from "../../data/people";
+import { villageBySlug } from "../../data/villages";
+import type { Lang, PersonCategory } from "../../data/types";
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
+const cats: PersonCategory[] = ["culture", "science", "heroes", "community", "makers"];
+---
+<Base lang={lang} title={t(ui.people)} description={t(ui.peopleLead)} path="/people/">
+  <div class="wrap">
+    <h1>{t(ui.people)}</h1>
+    <p class="lede">{t(ui.peopleLead)}</p>
+    <div class="filters">
+      <button type="button" data-cat="all" aria-pressed="true">{t(ui.all)}</button>
+      {cats.map((cat) => (
+        <button type="button" data-cat={cat} aria-pressed="false">{t(categoryLabel[cat])}</button>
+      ))}
+    </div>
+    <div class="people">
+      {people.map((person) => {
+        const place = villageBySlug(person.place);
+        return (
+          <article class="person" data-person data-cat={person.category}>
+            <p class="meta">{t(categoryLabel[person.category])}{person.years ? ` · ${person.years}` : ""}</p>
+            <h3>{t(person.name)}</h3>
+            <p>{t(person.role)}{place && <> · <a href={localePath(lang, `/villages/${place.slug}/`)}>{t(place.name)}</a></>}</p>
+            {person.bio && <p>{t(person.bio)}</p>}
+            <SourceLink id={person.source} lang={lang} />
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</Base>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-cat]");
+  const cards = document.querySelectorAll<HTMLElement>("[data-person]");
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const cat = button.dataset.cat;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      cards.forEach((card) => {
+        card.hidden = cat !== "all" && card.dataset.cat !== cat;
+      });
+    });
+  });
+</script>

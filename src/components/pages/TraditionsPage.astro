@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import SourceLink from "../SourceLink.astro";
+import { pick, ui } from "../../i18n/ui";
+import { localePath } from "../../lib/urls";
+import { traditions } from "../../data/traditions";
+import { villageBySlug } from "../../data/villages";
+import type { Lang } from "../../data/types";
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
+---
+<Base lang={lang} title={t(ui.traditions)} description={t(ui.traditionsLead)} path="/traditions/">
+  <div class="wrap">
+    <h1>{t(ui.traditions)}</h1>
+    <p class="lede">{t(ui.traditionsLead)}</p>
+    <div class="traditions">
+      {traditions.map((item) => {
+        const place = villageBySlug(item.place);
+        return (
+          <article class="tradition">
+            <h2>{t(item.title)}</h2>
+            {place && <p class="meta"><a href={localePath(lang, `/villages/${place.slug}/`)}>{t(place.name)}</a></p>}
+            {item.text.map((fact) => (
+              <p class="fact">{t(fact.text)} <SourceLink id={fact.source} lang={lang} /></p>
+            ))}
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</Base>

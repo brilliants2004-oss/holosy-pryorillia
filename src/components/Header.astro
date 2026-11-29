@@ -1,0 +1,62 @@
+---
+import { groupLabel, groupOrder, kindLabel, pick, ui } from "../i18n/ui";
+import { localePath } from "../lib/urls";
+import { villages } from "../data/villages";
+import type { Lang } from "../data/types";
+
+interface Props { lang: Lang; path: string; }
+const { lang, path } = Astro.props;
+const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
+const here = (p: string) => path.replace(/\/$/, "") === p.replace(/\/$/, "");
+const items = [
+  ["/", ui.home],
+  ["/villages/", ui.villages],
+  ["/people/", ui.people],
+  ["/traditions/", ui.traditions],
+  ["/directory/", ui.directory],
+  ["/sources/", ui.sources],
+  ["/about/", ui.about],
+] as const;
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={localePath(lang, "/")}>
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1b4a45"></rect>
+        <path d="M4 21c3-4 5-4 8 0s5 4 8 0 5-4 8 0" fill="none" stroke="#f4efe6" stroke-width="1.6" stroke-linecap="round"></path>
+        <path d="M6 13c2.4-2.6 4-2.6 6.2 0" fill="none" stroke="#c4a574" stroke-width="1.4" stroke-linecap="round"></path>
+      </svg>
+      <span>
+        <strong>{t(ui.siteName)}</strong>
+        <small>{t(ui.tagline)}</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label={t(ui.siteName)}>
+      {items.map(([href, label]) => (
+        <a href={localePath(lang, href)} aria-current={here(href) ? "page" : undefined}>{t(label)}</a>
+      ))}
+      <details class="mega">
+        <summary>{t(ui.choose)}</summary>
+        <div class="mega-panel">
+          {groupOrder.map((group) => (
+            <div>
+              <h3>{t(groupLabel[group])}</h3>
+              {villages.filter((v) => v.group === group).map((v) => (
+                <a href={localePath(lang, `/villages/${v.slug}/`)}>
+                  {t(v.name)} <small>· {t(kindLabel[v.kind])}</small>
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
+      </details>
+    </nav>
+    <div class="langs" aria-label={t(ui.langLabel)}>
+      {(["uk", "en", "nl"] as Lang[]).map((code) => (
+        <a href={localePath(code, path)} hreflang={code} aria-current={code === lang ? "true" : undefined}>
+          {code === "uk" ? "UA" : code.toUpperCase()}
+        </a>
+      ))}
+    </div>
+  </div>
+</header>

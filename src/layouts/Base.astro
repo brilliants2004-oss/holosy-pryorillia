@@ -1,0 +1,57 @@
+---
+import "@fontsource/literata/latin-400.css";
+import "@fontsource/literata/latin-ext-400.css";
+import "@fontsource/literata/cyrillic-400.css";
+import "@fontsource/literata/cyrillic-ext-400.css";
+import "@fontsource/literata/latin-600.css";
+import "@fontsource/literata/latin-ext-600.css";
+import "@fontsource/literata/cyrillic-600.css";
+import "@fontsource/literata/cyrillic-ext-600.css";
+import "@fontsource/source-sans-3/latin-400.css";
+import "@fontsource/source-sans-3/latin-ext-400.css";
+import "@fontsource/source-sans-3/cyrillic-400.css";
+import "@fontsource/source-sans-3/cyrillic-ext-400.css";
+import "@fontsource/source-sans-3/latin-600.css";
+import "@fontsource/source-sans-3/latin-ext-600.css";
+import "@fontsource/source-sans-3/cyrillic-600.css";
+import "@fontsource/source-sans-3/cyrillic-ext-600.css";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { pick, ui } from "../i18n/ui";
+import { LANGS, localePath } from "../lib/urls";
+import type { Lang } from "../data/types";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+}
+const { lang, title, description, path } = Astro.props;
+const fullTitle = `${title} · ${pick(ui.siteName, lang)}`;
+const site = Astro.site?.href ?? "https://golosi-prioryllia.pages.dev/";
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1b4a45" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    {LANGS.map((code) => (
+      <link rel="alternate" hreflang={code} href={new URL(localePath(code, path), site).href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(localePath("uk", path), site).href} />
+  </head>
+  <body>
+    <a class="skip" href="#content">{pick(ui.choose, lang)}</a>
+    <Header lang={lang} path={path} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

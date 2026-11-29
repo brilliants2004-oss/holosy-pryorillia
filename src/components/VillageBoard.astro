@@ -1,0 +1,73 @@
+---
+import { groupLabel, groupOrder, kindLabel, pick, ui } from "../i18n/ui";
+import { localePath } from "../lib/urls";
+import { villages } from "../data/villages";
+import type { Lang } from "../data/types";
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
+---
+<div class="field" style="max-width: 28rem; margin-top: 0.6rem;">
+  <label for="village-q">{t(ui.searchVillages)}</label>
+  <input id="village-q" type="search" placeholder={t(ui.searchPh)} autocomplete="off" />
+</div>
+<div class="filters" role="group" aria-label={t(ui.allGroups)}>
+  <button type="button" data-group="all" aria-pressed="true">{t(ui.allGroups)}</button>
+  {groupOrder.map((group) => (
+    <button type="button" data-group={group} aria-pressed="false">{t(groupLabel[group])}</button>
+  ))}
+</div>
+<p id="village-empty" hidden>{t(ui.noVillage)}</p>
+{groupOrder.map((group) => (
+  <section class="group" data-group-block={group}>
+    <h3>{t(groupLabel[group])}</h3>
+    <div class="cards">
+      {villages.filter((v) => v.group === group).map((v) => (
+        <a
+          class="card"
+          href={localePath(lang, `/villages/${v.slug}/`)}
+          data-card
+          data-group={group}
+          data-search={`${v.name.uk} ${v.name.en} ${v.name.nl} ${v.lead.uk} ${v.lead.en} ${v.lead.nl}`.toLowerCase()}
+        >
+          <span class="kind">{t(kindLabel[v.kind])}</span>
+          <strong>{t(v.name)}</strong>
+          <p>{t(v.lead)}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+))}
+<script>
+  const input = document.querySelector<HTMLInputElement>("#village-q");
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-group]");
+  const cards = document.querySelectorAll<HTMLElement>("[data-card]");
+  const blocks = document.querySelectorAll<HTMLElement>("[data-group-block]");
+  const empty = document.querySelector<HTMLElement>("#village-empty");
+  let group = "all";
+  function apply() {
+    const q = (input?.value || "").trim().toLowerCase();
+    let shown = 0;
+    cards.forEach((card) => {
+      const okGroup = group === "all" || card.dataset.group === group;
+      const okQuery = q === "" || (card.dataset.search || "").includes(q);
+      const ok = okGroup && okQuery;
+      card.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    blocks.forEach((block) => {
+      const visible = block.querySelectorAll("[data-card]:not([hidden])").length;
+      block.hidden = visible === 0;
+    });
+    if (empty) empty.hidden = shown !== 0;
+  }
+  input?.addEventListener("input", apply);
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      group = button.dataset.group || "all";
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      apply();
+    });
+  });
+</script>
