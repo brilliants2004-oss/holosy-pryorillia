@@ -61,6 +61,7 @@ export const ui = {
   traditions: tx("Традиції", "Traditions", "Tradities"),
   directory: tx("Довідник", "Directory", "Gids"),
   sources: tx("Джерела", "Sources", "Bronnen"),
+  transparency: tx("Прозорість", "Transparency", "Openheid"),
   about: tx("Про сайт", "About", "Over"),
   home: tx("Головна", "Home", "Home"),
   video: tx("Відео", "Video", "Video"),

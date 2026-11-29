@@ -1,0 +1,315 @@
+---
+import Base from "../../layouts/Base.astro";
+import { pick, ui } from "../../i18n/ui";
+import { localePath } from "../../lib/urls";
+import { tx, type L, type Lang } from "../../data/types";
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = (value: L) => pick(value, lang);
+
+const guides: { title: L; href: string; link: string; steps: L[] }[] = [
+  {
+    title: tx("Судові рішення", "Court decisions", "Gerechtelijke uitspraken"),
+    href: "https://reyestr.court.gov.ua/",
+    link: "reyestr.court.gov.ua",
+    steps: [
+      tx("Відкрийте Єдиний державний реєстр судових рішень.", "Open the Unified State Register of Court Decisions.", "Open het eenheidsregister van gerechtelijke uitspraken."),
+      tx("У полі пошуку впишіть номер справи, назву органу або слова з тексту рішення. Прізвищ сюди не підставляємо.", "In the search box type a case number, the name of a body, or words from the decision. Do not put surnames in from this page.", "Typ in het zoekveld een zaaknummer, de naam van een instantie of woorden uit de uitspraak. Zet hier geen achternamen in."),
+      tx("Відкрийте знайдений документ і читайте сам текст рішення. Цей сайт нічого не оцінює.", "Open the document and read the decision itself. This site makes no judgment.", "Open het document en lees de uitspraak zelf. Deze site velt geen oordeel."),
+    ],
+  },
+  {
+    title: tx("Декларації посадовців", "Officials' declarations", "Verklaringen van ambtsdragers"),
+    href: "https://public.nazk.gov.ua/",
+    link: "public.nazk.gov.ua",
+    steps: [
+      tx("Відкрийте публічну частину Реєстру декларацій НАЗК.", "Open the public part of the NAZK declarations register.", "Open het openbare deel van het NAZK-declaratieregister."),
+      tx("У пошуку введіть прізвище так, як воно стоїть у реєстрі, або оберіть фільтр за типом посади і роком.", "In search, type the surname as it appears in the register, or filter by type of post and year.", "Typ in de zoekfunctie de achternaam zoals die in het register staat, of filter op soort functie en jaar."),
+      tx("Частину декларацій на час воєнного стану прибрано з відкритого доступу. Про це написано на самому реєстрі.", "Some declarations are closed to the public during martial law. The register itself says so.", "Een deel van de verklaringen is tijdens de staat van beleg gesloten. Dat staat op het register zelf."),
+    ],
+  },
+  {
+    title: tx("Закупівлі Prozorro", "Prozorro procurement", "Aanbestedingen Prozorro"),
+    href: "https://prozorro.gov.ua/uk/search/tender?text=40207974",
+    link: "prozorro.gov.ua",
+    steps: [
+      tx("На сайті громади в контактах стоїть код ЄДРПОУ 40207974. У Prozorro це замовник «Виконавчий комітет Могилівської сільської ради», адреса: вулиця Панікахи, 3, село Могилів.", "The community contacts page lists EDRPOU 40207974. In Prozorro that is the buyer Executive Committee of the Mohyliv Village Council, at 3 Panikakhy Street, Mohyliv.", "Op de contactpagina van de gemeente staat EDRPOU 40207974. In Prozorro is dat de koper Uitvoerend Comité van de dorpsraad van Mohyliv, Panikachastraat 3, Mohyliv."),
+      tx("Окремо в ЄДР є юридична особа «Могилівська сільська рада», код 04338138, та сама адреса. Шукайте обидва коди, якщо потрібні всі закупівлі.", "The state register also has the legal entity Mohyliv Village Council, code 04338138, at the same address. Search both codes if you need every purchase.", "Het staatsregister heeft ook de rechtspersoon Dorpsraad van Mohyliv, code 04338138, op hetzelfde adres. Zoek beide codes als u alle inkopen nodig hebt."),
+      tx("На Prozorro вставте код у пошук і відкрийте картку закупівлі: предмет, сума, статус і документи.", "On Prozorro paste the code into search and open a tender card: subject, sum, status and documents.", "Plak de code in de zoekfunctie van Prozorro en open een aanbesteding: onderwerp, bedrag, status en documenten."),
+    ],
+  },
+  {
+    title: tx("Бюджет громади", "Community budget", "Gemeentebegroting"),
+    href: "https://openbudget.gov.ua/local-budget",
+    link: "openbudget.gov.ua",
+    steps: [
+      tx("На порталі «Бюджет для громадян» відкрийте місцеві бюджети і знайдіть Могилівську громаду за назвою.", "On the Budget for Citizens portal open local budgets and find the Mohyliv community by name.", "Open op het portaal Begroting voor burgers de lokale begrotingen en zoek de gemeente Mohyliv op naam."),
+      tx("Рішення про бюджет і звіти також лежать на сайті ради: розділи «Бюджет» і «Документи».", "Budget decisions and reports are also on the council site, under Budget and Documents.", "Begrotingsbesluiten en verslagen staan ook op de raadsite, onder Begroting en Documenten."),
+    ],
+  },
+  {
+    title: tx("Земля: кадастр і права", "Land: cadastre and rights", "Grond: kadaster en rechten"),
+    href: "https://e.land.gov.ua/",
+    link: "e.land.gov.ua",
+    steps: [
+      tx("Публічну кадастрову карту Держгеокадастр публікує за адресою map.land.gov.ua/kadastrova-karta. У рядку пошуку введіть кадастровий номер або оберіть область, район і село у фільтрі. Імені власника карта не показує.", "Derzhgeokadastr publishes the public cadastral map at map.land.gov.ua/kadastrova-karta. Type a cadastral number in the search line, or pick oblast, district and village in the filter. The map does not show the owner's name.", "Derzjheokadastr publiceert de openbare kadastrale kaart op map.land.gov.ua/kadastrova-karta. Typ een kadastraal nummer in de zoekbalk, of kies oblast, district en dorp in het filter. De kaart toont de naam van de eigenaar niet."),
+      tx("Якщо карта не відкривається, електронні послуги кадастру є на e.land.gov.ua: витяг про ділянку і нормативну грошову оцінку.", "If the map does not open, cadastral e-services are on e.land.gov.ua: an extract for a parcel and the normative monetary valuation.", "Als de kaart niet opent, staan de elektronische kadastrale diensten op e.land.gov.ua: een uittreksel van een perceel en de normatieve geldwaarde."),
+      tx("Відомості про речові права замовляють окремо: у Дії за адресою, кадастровим або реєстраційним номером, або в ЦНАПі. Це платна довідка, не вільний перегляд усіх власників.", "Information on property rights is ordered separately: in Diia by address, cadastral or registration number, or at a service centre. It is a paid note, not a free browse of every owner.", "Gegevens over zakelijke rechten bestelt u apart: in Diia op adres, kadastraal of registratienummer, of bij een servicecentrum. Het is een betaald uittreksel, geen vrije inzage in alle eigenaren."),
+    ],
+  },
+  {
+    title: tx("Рішення сільради", "Council decisions", "Raadsbesluiten"),
+    href: "https://mogylivskaotg.gov.ua/documents",
+    link: "mogylivskaotg.gov.ua/documents",
+    steps: [
+      tx("Відкрийте «Документи» на сайті Могилівської громади.", "Open Documents on the Mohyliv community site.", "Open Documenten op de site van de gemeente Mohyliv."),
+      tx("Відсортуйте за датою. Там є рішення сесій, рішення виконкому і протоколи.", "Sort by date. Session decisions, executive-committee decisions and minutes are there.", "Sorteer op datum. Besluiten van de zitting, besluiten van het uitvoerend comité en notulen staan daar."),
+      tx("Бюджетні файли зібрані також на сторінці «Бюджет».", "Budget files are also gathered on the Budget page.", "Begrotingsbestanden staan ook op de pagina Begroting."),
+    ],
+  },
+  {
+    title: tx("Компанії за кодом", "Companies by code", "Bedrijven op code"),
+    href: "https://opendatabot.ua/",
+    link: "opendatabot.ua",
+    steps: [
+      tx("На Opendatabot або YouControl введіть код ЄДРПОУ, наприклад 40207974 або 04338138. Це приватні сервіси поверх державного реєстру.", "On Opendatabot or YouControl enter an EDRPOU code, for example 40207974 or 04338138. These are private services on top of the state register.", "Voer op Opendatabot of YouControl een EDRPOU-code in, bijvoorbeeld 40207974 of 04338138. Dit zijn particuliere diensten bovenop het staatsregister."),
+      tx("Дивіться назву, адресу, статус і вид діяльності. Прізвища з карток на цей сайт не переносимо.", "Look at the name, address, status and activity. Surnames from those cards are not copied onto this site.", "Kijk naar naam, adres, status en activiteit. Achternamen uit die kaarten komen niet op deze site."),
+    ],
+  },
+];
+
+const reports: { title: L; where: L; href: string; link: string }[] = [
+  { title: tx("НАБУ", "NABU", "NABU"), href: "https://nabu.gov.ua/activity/nayposhyrenishi-zapytannya/", link: "nabu.gov.ua", where: tx("Форми на сайті НАБУ. Анонімно: 0 800 213 200.", "Forms on the NABU site. Anonymous line: 0 800 213 200.", "Formulieren op de NABU-site. Anonieme lijn: 0 800 213 200.") },
+  { title: tx("НАЗК, портал викривачів", "NAZK whistleblower portal", "NAZK-klokkenluidersportaal"), href: "https://whistleblowers.nazk.gov.ua/", link: "whistleblowers.nazk.gov.ua", where: tx("Кнопка «Подати повідомлення про корупцію». Можна анонімно. Попередній розгляд — до 10 робочих днів.", "The button to file a corruption report. Anonymous filing is allowed. Preliminary review is up to 10 working days.", "De knop om een corruptievermelding in te dienen. Anoniem mag. Vooronderzoek duurt tot 10 werkdagen.") },
+  { title: tx("Нацполіція", "National Police", "Nationale politie"), href: "https://dp.npu.gov.ua/hromadianam/zvernennia/podaty-zvernennia", link: "dp.npu.gov.ua", where: tx("Телефон 102 цілодобово. Гаряча лінія 0 800 50 02 02. Письмово — через сторінку звернень ГУНП у Дніпропетровській області.", "Phone 102 at all hours. Hotline 0 800 50 02 02. In writing, use the appeals page of the Dnipropetrovsk police.", "Telefoon 102, dag en nacht. Hulplijn 0 800 50 02 02. Schriftelijk via de bezwarenpagina van de politie in oblast Dnipropetrovsk.") },
+  { title: tx("Держгеокадастр", "Derzhgeokadastr", "Derzjheokadastr"), href: "https://land.gov.ua/napysaty-zvernennia/", link: "land.gov.ua", where: tx("Форма звернення на land.gov.ua, лінія 0 800 300 808. Обласне управління: dnipropetrovska.land.gov.ua.", "The appeal form on land.gov.ua, line 0 800 300 808. The oblast office: dnipropetrovska.land.gov.ua.", "Het formulier op land.gov.ua, lijn 0 800 300 808. Het oblastkantoor: dnipropetrovska.land.gov.ua.") },
+  { title: tx("Прокуратура", "Prosecutor's office", "Openbaar ministerie"), href: "https://dnipr.gp.gov.ua/ua/dyg.html", link: "dnipr.gp.gov.ua", where: tx("Дніпропетровська обласна прокуратура приймає повідомлення про кримінальні правопорушення. У земельних справах вона представляє державу лише у випадках, які названі в законі. Пошта для звернень: zvern@dnipr.gp.gov.ua.", "The Dnipropetrovsk regional prosecutor accepts reports of criminal offences. In land cases it represents the state only in the situations the law names. Appeals mailbox: zvern@dnipr.gp.gov.ua.", "Het regionale OM van Dnipropetrovsk neemt meldingen van strafbare feiten aan. In grondzaken vertegenwoordigt het de staat alleen in de gevallen die de wet noemt. Postbus: zvern@dnipr.gp.gov.ua.") },
+];
+
+const templates: { title: L; meta: L; body: string }[] = [
+  {
+    title: tx("1. Запит на публічну інформацію", "1. Request for public information", "1. Verzoek om openbare informatie"),
+    meta: tx(
+      "Закон України «Про доступ до публічної інформації» № 2939-VI, статті 19 і 20. Відповідь — не пізніше 5 робочих днів. Якщо інформації багато, строк можуть продовжити до 20 робочих днів і мають написати про це протягом перших 5. Для відомостей про довкілля чи загрозу життю — 48 годин. Причину запиту пояснювати не треба.",
+      "Law of Ukraine on Access to Public Information No. 2939-VI, Articles 19 and 20. A reply is due within 5 working days. A large request may be extended to 20 working days, with notice during the first 5. Information about the environment or a threat to life is due within 48 hours. You do not have to explain why you ask.",
+      "Wet van Oekraïne over toegang tot openbare informatie nr. 2939-VI, artikelen 19 en 20. Antwoord binnen 5 werkdagen. Bij een groot verzoek mag dat 20 werkdagen worden, met bericht in de eerste 5. Informatie over het milieu of levensgevaar binnen 48 uur. U hoeft niet uit te leggen waarom u vraagt.",
+    ),
+    body: `Могилівській сільській раді
+51040, Дніпропетровська область, Дніпровський район,
+с. Могилів, вулиця Панікахи, 3
+електронна пошта: mogylivgromada@gmail.com
+
+Запит на публічну інформацію
+
+Від: [прізвище, ім'я, по батькові]
+Адреса для відповіді: [поштова адреса або електронна пошта]
+Телефон (за бажанням): [номер]
+
+Прошу надати публічну інформацію, яка є у володінні ради:
+[що саме: назва документа, дата, номер або зміст, період]
+
+Прошу надіслати відповідь на адресу, зазначену вище.
+Причину запиту не пояснюю, цього закон не вимагає.
+
+Дата: [дата]
+Підпис: [підпис, для паперового запиту]`,
+  },
+  {
+    title: tx("2. Звернення громадянина", "2. Citizen's appeal", "2. Beroep van een burger"),
+    meta: tx(
+      "Закон України «Про звернення громадян». У зверненні мають бути прізвище, ім'я, по батькові, місце проживання, суть, підпис і дата. Електронний підпис не обов'язковий, але потрібна електронна адреса для відповіді. Анонімне звернення не розглядають. Строк — до одного місяця; якщо додаткове вивчення не потрібне — не пізніше 15 днів. Загальний строк із продовженням не довший за 45 днів.",
+      "The Law of Ukraine on Citizens' Appeals. An appeal needs a full name, place of residence, the substance, a signature and a date. A digital signature is not required, but an email for the reply is. Anonymous appeals are not considered. The term is up to one month; if no extra study is needed, no later than 15 days. With an extension the total is no longer than 45 days.",
+      "De wet op beroepen van burgers. Een beroep bevat volledige naam, woonplaats, de inhoud, een handtekening en een datum. Een digitale handtekening is niet verplicht, wel een e-mailadres voor het antwoord. Anonieme beroepen worden niet behandeld. De termijn is tot een maand; zonder extra onderzoek uiterlijk 15 dagen. Met verlenging in totaal niet langer dan 45 dagen.",
+    ),
+    body: `Могилівській сільській раді
+51040, с. Могилів, вулиця Панікахи, 3
+mogylivgromada@gmail.com
+
+Звернення
+
+[прізвище, ім'я, по батькові]
+[місце проживання]
+[електронна пошта] [телефон]
+
+Прошу розглянути таке питання:
+[що сталося, коли, де, який документ або номер ділянки це підтверджує]
+
+Прошу: [чого саме просите: надати копію, перевірити, дати письмову відповідь]
+
+Дата: [дата]
+Підпис: [підпис]`,
+  },
+  {
+    title: tx("3. Повідомлення про корупцію", "3. Corruption report", "3. Melding van corruptie"),
+    meta: tx(
+      "Єдиний портал повідомлень викривачів НАЗК. Подати можна анонімно: натисніть «Подати повідомлення про корупцію», оберіть установу, опишіть факти і отримайте 14-значний ідентифікатор. Попередній розгляд — не більше 10 робочих днів. Пишіть лише те, що можна перевірити: місце, час, обставини, документи.",
+      "The NAZK unified whistleblower portal. You may file anonymously: press the button to report corruption, choose the institution, describe the facts and keep the 14-digit identifier. Preliminary review takes no more than 10 working days. Write only what can be checked: place, time, circumstances, documents.",
+      "Het eenheidsportaal voor klokkenluiders van de NAZK. Anoniem mag: druk op de knop om corruptie te melden, kies de instelling, beschrijf de feiten en bewaar het identificatienummer van 14 cijfers. Het vooronderzoek duurt hoogstens 10 werkdagen. Schrijf alleen wat te controleren is: plaats, tijd, omstandigheden, documenten.",
+    ),
+    body: `Повідомлення для порталу whistleblowers.nazk.gov.ua
+
+Установа: [оберіть зі списку на порталі]
+Хто, за вашими відомостями, вчинив дію: [посада, без образ]
+Коли: [дата і час]
+Де: [адреса або кадастровий номер]
+Що сталося: [короткі факти]
+Чим це підтверджується: [документ, номер закупівлі, рішення]
+Я хочу подати повідомлення: [анонімно / із своїми даними]`,
+  },
+  {
+    title: tx("4. Скарга щодо землі", "4. Land complaint", "4. Klacht over grond"),
+    meta: tx(
+      "Помилку на кадастровій карті надсилають через форму карти або звернення на land.gov.ua. Підозру в кримінальному правопорушенні щодо землі повідомляють поліції (102) і, за бажанням, Дніпропетровській обласній прокуратурі. Прокуратура не робить загальних перевірок усіх рішень ради: її власна сторінка обмежує земельні справи випадками, передбаченими законом.",
+      "An error on the cadastral map goes through the map form or an appeal on land.gov.ua. A suspected land crime is reported to the police (102) and, if you wish, to the Dnipropetrovsk regional prosecutor. The prosecutor does not review every council decision: its own page limits land cases to those the law provides.",
+      "Een fout op de kadastrale kaart gaat via het kaartformulier of een beroep op land.gov.ua. Een vermoedelijk gronddelict meldt u bij de politie (102) en, als u wilt, bij het regionale OM van Dnipropetrovsk. Het OM toetst niet elk raadsbesluit: de eigen pagina beperkt grondzaken tot wat de wet voorschrijft.",
+    ),
+    body: `Державній службі України з питань геодезії,
+картографії та кадастру
+або Головному управлінню Держгеокадастру
+у Дніпропетровській області
+
+Від: [прізвище, ім'я, по батькові]
+[адреса] [електронна пошта]
+
+Кадастровий номер ділянки: [номер]
+Адреса або місце: [село, орієнтир]
+У чому розбіжність: [ділянки немає на карті / накладка меж / інше, що видно на карті]
+Прошу перевірити відомості Державного земельного кадастру і повідомити результат.
+
+Дата: [дата]
+Підпис: [підпис]`,
+  },
+  {
+    title: tx("5. Заява про злочин", "5. Crime report", "5. Aangifte van een misdrijf"),
+    meta: tx(
+      "Стаття 214 Кримінального процесуального кодексу України: заяву зобов'язані прийняти, відмова в реєстрації не допускається. Відомості вносять до ЄРДР невідкладно, але не пізніше 24 годин, і починають розслідування. Витяг з ЄРДР надають через 24 години після внесення. Подайте особисто у відділок, зателефонуйте 102 або напишіть до ГУНП. Завідомо неправдиве повідомлення про злочин є окремим правопорушенням, тому пишіть лише факти.",
+      "Article 214 of the Criminal Procedure Code of Ukraine: the statement must be accepted, and a refusal to register it is not allowed. The information is entered in the Unified Register of Pre-trial Investigations at once, and no later than 24 hours, and the investigation starts. An extract is given 24 hours after that entry. File it in person at a station, call 102, or write to the regional police. A knowingly false crime report is itself an offence, so write only facts.",
+      "Artikel 214 van het wetboek van strafvordering: de verklaring moet worden aangenomen, weigering van registratie mag niet. De gegevens gaan onmiddellijk, uiterlijk binnen 24 uur, in het eenheidsregister van vooronderzoek, en het onderzoek begint. Een uittreksel volgt 24 uur na die invoer. Dien de verklaring persoonlijk in, bel 102, of schrijf de regionale politie. Een bewust valse aangifte is zelf een strafbaar feit, dus schrijf alleen feiten.",
+    ),
+    body: `Головному управлінню Національної поліції
+у Дніпропетровській області
+
+Заява про кримінальне правопорушення
+
+[прізвище, ім'я, по батькові]
+[місце проживання]
+[телефон] [електронна пошта]
+
+[дата і час] за адресою [місце] сталося таке:
+[що ви бачили або маєте в документах]
+
+Прошу прийняти цю заяву, зареєструвати її і внести відомості
+до Єдиного реєстру досудових розслідувань згідно зі статтею 214 КПК України,
+а також надати мені витяг з реєстру.
+
+Дата: [дата]
+Підпис: [підпис]`,
+  },
+];
+---
+<Base
+  lang={lang}
+  title={t(tx("Прозорість громади", "Community transparency", "Openheid van de gemeente"))}
+  description={t(tx(
+    "Нейтральний путівник офіційними реєстрами для мешканців Могилівської громади.",
+    "A neutral guide to official registers for residents of the Mohyliv community.",
+    "Een neutrale gids langs officiële registers voor inwoners van de gemeente Mohyliv.",
+  ))}
+  path="/transparency/"
+>
+  <div class="wrap">
+    <p class="crumbs">
+      <a href={localePath(lang, "/")}>{t(ui.home)}</a>
+      · {t(ui.transparency)}
+    </p>
+    <p class="kicker">{t(tx("Могилівська громада", "Mohyliv community", "Gemeente Mohyliv"))}</p>
+    <h1>{t(tx("Прозорість громади", "Community transparency", "Openheid van de gemeente"))}</h1>
+    <p class="lede">{t(tx(
+      "Як мешканцю Могилівської громади самому перевірити рішення, закупівлі, бюджет і землю. Села лежать у Дніпровському районі Дніпропетровської області. До 2020 року це був Царичанський район. Тут немає оцінок і немає прізвищ.",
+      "How a resident of the Mohyliv community can check decisions, purchases, the budget and land. The villages are in Dnipro district of Dnipropetrovsk oblast. Until 2020 this was Tsarychanka district. There are no judgments and no surnames here.",
+      "Hoe een inwoner van de gemeente Mohyliv zelf besluiten, inkopen, de begroting en grond kan nagaan. De dorpen liggen in het district Dnipro van oblast Dnipropetrovsk. Tot 2020 was dat het district Tsarytsjanka. Hier staan geen oordelen en geen achternamen.",
+    ))}</p>
+    <p class="note">{t(tx(
+      "Пишіть лише факти, які можете підтвердити документом, номером або тим, що бачили самі. Без образ.",
+      "Write only facts you can support with a document, a number, or what you saw yourself. No insults.",
+      "Schrijf alleen feiten die u kunt staven met een document, een nummer of wat u zelf zag. Geen beledigingen.",
+    ))}</p>
+
+    {guides.map((guide) => (
+      <section class="prose">
+        <h2>{t(guide.title)}</h2>
+        <p><a href={guide.href}>{guide.link}</a></p>
+        <ol class="steps">
+          {guide.steps.map((step) => <li>{t(step)}</li>)}
+        </ol>
+      </section>
+    ))}
+
+    <section class="prose" id="report">
+      <h2>{t(tx("Куди повідомляти", "Where to report", "Waar melden"))}</h2>
+      <div class="video-list">
+        {reports.map((item) => (
+          <a href={item.href}>
+            <strong>{t(item.title)}</strong>
+            <span class="meta">{item.link}</span>
+            <span>{t(item.where)}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="prose" id="letters">
+      <h2>{t(tx("Як написати звернення", "How to write an appeal", "Hoe u een beroep schrijft"))}</h2>
+      <p>{t(tx(
+        "Бланки українською: так їх приймають органи. У квадратних дужках — те, що дописуєте ви. Прізвищ посадовців у бланках немає.",
+        "The forms are in Ukrainian, because that is how the authorities accept them. Square brackets are what you fill in. The forms name no officials.",
+        "De formulieren zijn in het Oekraïens, want zo nemen de instanties ze aan. Wat tussen vierkante haken staat, vult u zelf in. De formulieren noemen geen ambtsdragers.",
+      ))}</p>
+      {templates.map((item) => (
+        <article class="letter">
+          <h3>{t(item.title)}</h3>
+          <p>{t(item.meta)}</p>
+          <pre>{item.body}</pre>
+        </article>
+      ))}
+    </section>
+
+    <section class="prose">
+      <h2>{t(tx("Бачите порушення — перевіряйте і повідомляйте до офіційних органів", "If you see a violation, check it and report it to an official body", "Ziet u een overtreding, controleer die en meld haar bij een officiële instantie"))}</h2>
+      <p>{t(tx(
+        "Цей сайт не приймає скарг і не замінює суд, поліцію чи раду.",
+        "This site does not receive complaints and does not replace a court, the police or the council.",
+        "Deze site ontvangt geen klachten en vervangt geen rechtbank, politie of raad.",
+      ))}</p>
+    </section>
+
+    <section class="prose" id="sources">
+      <h2>{t(ui.sources)}</h2>
+      <ul class="place-list">
+        <li><a href="https://zakon.rada.gov.ua/laws/show/2939-17">Закон № 2939-VI «Про доступ до публічної інформації», статті 19 і 20</a></li>
+        <li><a href="https://zakon.rada.gov.ua/laws/show/393/96-%D0%B2%D1%80">Закон «Про звернення громадян»</a></li>
+        <li><a href="https://zakon.rada.gov.ua/laws/show/4651-17#n2167">Кримінальний процесуальний кодекс, стаття 214</a></li>
+        <li><a href="https://reyestr.court.gov.ua/">Єдиний державний реєстр судових рішень</a></li>
+        <li><a href="https://public.nazk.gov.ua/">Реєстр декларацій НАЗК</a></li>
+        <li><a href="https://whistleblowers.nazk.gov.ua/">Портал повідомлень викривачів</a></li>
+        <li><a href="https://prozorro.gov.ua/">Prozorro</a></li>
+        <li><a href="https://openbudget.gov.ua/">OpenBudget</a></li>
+        <li><a href="https://mogylivskaotg.gov.ua/documents">Документи Могилівської громади</a></li>
+        <li><a href="https://mogylivskaotg.gov.ua/open-budget">Бюджет на сайті громади</a></li>
+        <li><a href="https://mogylivskaotg.gov.ua/contacts">Контакти громади, код 40207974</a></li>
+        <li><a href="https://gromada.info/gromada/mogylivska/">Довідник громад, код ради 04338138</a></li>
+        <li><a href="https://e.land.gov.ua/">Електронні послуги Держгеокадастру</a></li>
+        <li><a href="https://map.land.gov.ua/kadastrova-karta">Публічна кадастрова карта</a></li>
+        <li><a href="https://diia.gov.ua/services/informaciya-z-derzhavnogo-reyestru-rechovih-prav-na-neruhome-majno">Довідка про речові права, Дія</a></li>
+        <li><a href="https://land.gov.ua/napysaty-zvernennia/">Звернення до Держгеокадастру</a></li>
+        <li><a href="https://dnipropetrovska.land.gov.ua/kontakti/">Держгеокадастр у Дніпропетровській області</a></li>
+        <li><a href="https://nabu.gov.ua/activity/nayposhyrenishi-zapytannya/">Форми звернень НАБУ</a></li>
+        <li><a href="https://dp.npu.gov.ua/kontakty">Поліція Дніпропетровської області</a></li>
+        <li><a href="https://dnipr.gp.gov.ua/ua/dyg.html">Дніпропетровська обласна прокуратура</a></li>
+        <li><a href="https://opendatabot.ua/">Opendatabot</a></li>
+        <li><a href="https://youcontrol.com.ua/">YouControl</a></li>
+      </ul>
+    </section>
+  </div>
+</Base>
