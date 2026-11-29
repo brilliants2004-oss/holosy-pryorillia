@@ -1,0 +1,152 @@
+---
+import Base from "../../layouts/Base.astro";
+import SourceLink from "../SourceLink.astro";
+import { pick, ui } from "../../i18n/ui";
+import { localePath } from "../../lib/urls";
+import { tx, type L } from "../../data/types";
+import type { Lang } from "../../data/types";
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = (value: L) => pick(value, lang);
+
+const title = tx("Шандибівщина", "Shandybivshchyna", "Sjandybivsjtsjyna");
+const lead = tx(
+  "Місцева назва частини села Могилів. Окремого населеного пункту з таким іменем у реєстрах громади немає, і на відкритих картах точки з цією назвою не знайдено.",
+  "A local name for a part of the village of Mohyliv. The community registers have no separate settlement of this name, and open maps do not show a point called this.",
+  "Een lokale naam voor een deel van het dorp Mohyliv. De gemeenteregisters hebben geen aparte plaats met deze naam, en open kaarten tonen geen punt met deze naam.",
+);
+const sections: { id: string; title: L; items: { text: L; source: string; legend?: boolean }[] }[] = [
+  {
+    id: "status",
+    title: tx("Що це за місце", "What this place is", "Wat deze plaats is"),
+    items: [
+      {
+        source: "wiki-hromada",
+        text: tx(
+          "Шандибівщина не входить до офіційного переліку 12 населених пунктів Могилівської громади. У Вікіпедії громада складається з села Могилів, селища Молодіжне і ще десяти сіл. Окремого села Шандибівщина там немає.",
+          "Shandybivshchyna is not among the 12 official settlements of the Mohyliv community. Wikipedia lists the village of Mohyliv, the settlement of Molodizhne and ten other villages. There is no separate village of this name.",
+          "Sjandybivsjtsjyna staat niet bij de 12 officiële plaatsen van de gemeente Mohyliv. Wikipedia noemt het dorp Mohyliv, de nederzetting Molodizjne en tien andere dorpen. Een apart dorp met deze naam is er niet.",
+        ),
+      },
+      {
+        source: "passport-mohyliv",
+        text: tx(
+          "Паспорт Могилівської громади на 1 січня 2021 року теж називає лише ці 12 пунктів. Центр — село Могилів, колишній Царичанський район, тепер Дніпровський район Дніпропетровської області.",
+          "The Mohyliv community passport of 1 January 2021 names the same 12 places. The centre is the village of Mohyliv, formerly Tsarychanka district and now Dnipro district of Dnipropetrovsk oblast.",
+          "Het paspoort van de gemeente Mohyliv van 1 januari 2021 noemt dezelfde 12 plaatsen. Het centrum is het dorp Mohyliv, vroeger het district Tsarytsjanka en nu het district Dnipro in oblast Dnipropetrovsk.",
+        ),
+      },
+      {
+        source: "wiki-mohyliv",
+        text: tx(
+          "Сторінка села Могилів в українській Вікіпедії описує саме село: на Орелі, між річкою та каналом Дніпро — Донбас, за 10 км на південь від Царичанки. Кутка Шандибівщина ця сторінка не називає. Тому тут його подано як місцеву частину Могилева, а не як окреме село.",
+          "The Ukrainian Wikipedia page for Mohyliv describes the village itself: on the Oril, between the river and the Dnipro–Donbas canal, 10 km south of Tsarychanka. That page does not name Shandybivshchyna. This site therefore presents it as a local part of Mohyliv, not as a village of its own.",
+          "De Oekraïense Wikipedia-pagina over Mohyliv beschrijft het dorp zelf: aan de Oril, tussen de rivier en het kanaal Dnipro–Donbas, 10 km ten zuiden van Tsarytsjanka. Die pagina noemt Sjandybivsjtsjyna niet. Deze site beschrijft het daarom als een lokaal deel van Mohyliv, niet als een eigen dorp.",
+        ),
+      },
+    ],
+  },
+  {
+    id: "where",
+    title: tx("Де саме в селі", "Where it lies in the village", "Waar het in het dorp ligt"),
+    items: [
+      {
+        source: "osm-search",
+        text: tx(
+          "Пошук в OpenStreetMap і в геокодері Nominatim за назвою «Шандибівщина» не дає об’єкта. Вулиць, меж кутка і координат у цих відкритих даних немає. На карті сайту окремої позначки тому немає: ставити точку без перевірених координат було б вигадкою.",
+          "A search of OpenStreetMap and the Nominatim geocoder for “Shandybivshchyna” returns no object. Those open data have no streets, no boundary and no coordinates for the quarter. The site map has no separate pin: placing one without verified coordinates would be an invention.",
+          "Een zoekopdracht in OpenStreetMap en de geocoder Nominatim naar “Sjandybivsjtsjyna” levert geen object op. Die open data hebben geen straten, geen grens en geen coördinaten van de wijk. De kaart van de site heeft geen aparte speld: een punt zonder gecontroleerde coördinaten zou verzonnen zijn.",
+        ),
+      },
+      {
+        source: "esu-mohyliv",
+        text: tx(
+          "Енциклопедія сучасної України описує Могилів на Орелі, з озером Біловід і валами Української лінії поруч. Ці місця належать селу в цілому. Яка їхня частина припадає на Шандибівщину, джерело не каже.",
+          "The Encyclopedia of Modern Ukraine describes Mohyliv on the Oril, with Lake Bilovid and the ramparts of the Ukrainian line nearby. Those places belong to the village as a whole. The source does not say which part, if any, is Shandybivshchyna.",
+          "De Encyclopedie van het hedendaagse Oekraïne beschrijft Mohyliv aan de Oril, met het meer Bilovid en de wallen van de Oekraïense linie in de buurt. Die plaatsen horen bij het dorp als geheel. De bron zegt niet welk deel, als dat er is, Sjandybivsjtsjyna is.",
+        ),
+      },
+    ],
+  },
+  {
+    id: "name",
+    title: tx("Звідки назва", "Where the name comes from", "Waar de naam vandaan komt"),
+    items: [
+      {
+        source: "book",
+        legend: true,
+        text: tx(
+          "Переказ, не підтверджений окремим записом про цей куток. У книзі «Могилів наш козацький» (2020) перелічено інші кутки: Аршава, Сиротівка, Селище, Дрюківка, Проданівщина, Шашківщина, Павликівщина, Гулидівщина, Ковалівка. Шандибівщини в тому переліку немає. Там само висловлено думку, що назви на -івщина лишилися від земель давніх родин. За цією формою назва Шандибівщина може походити від прізвища Шандиба. Це версія, не встановлений факт.",
+          "A tradition, not a record that names this quarter. The 2020 book «Могилів наш козацький» lists other quarters: Arshava, Syrotivka, Selyshche, Driukivka, Prodanivshchyna, Shashkivshchyna, Pavlykivshchyna, Hulydivshchyna and Kovalivka. Shandybivshchyna is not in that list. The same passage suggests that names ending in -ivshchyna remain from the lands of old families. By that pattern, Shandybivshchyna may come from the surname Shandyba. That is a version, not an established fact.",
+          "Een overlevering, geen bron die deze wijk bij naam noemt. Het boek «Могилів наш козацький» uit 2020 noemt andere wijken: Arsjava, Syrotivka, Selysjtsje, Drjoekivka, Prodanivsjtsjyna, Sjasjkivsjtsjyna, Pavlykivsjtsjyna, Hoelydivsjtsjyna en Kovalivka. Sjandybivsjtsjyna staat niet in die lijst. Dezelfde passage zegt dat namen op -ivsjtsjyna van de gronden van oude families zijn overgebleven. Volgens dat patroon kan Sjandybivsjtsjyna van de achternaam Sjandyba komen. Dat is een versie, geen vastgesteld feit.",
+        ),
+      },
+    ],
+  },
+  {
+    id: "now",
+    title: tx("Історія, вулиці і що є зараз", "History, streets and what is there now", "Geschiedenis, straten en wat er nu is"),
+    items: [
+      {
+        source: "book",
+        text: tx(
+          "Окремої історії, списку вулиць, пам’яток чи господарств саме Шандибівщини у відкритих джерелах цього пошуку немає. Книга 2020 року документує кутки Могилева як давні хутори, що злилися з селом, але цей куток у наведеному переліку не стоїть.",
+          "This search found no separate history, street list, landmarks or businesses for Shandybivshchyna itself. The 2020 book documents Mohyliv’s quarters as old hamlets that grew into the village, but this quarter is not in the list it gives.",
+          "Deze zoektocht vond geen aparte geschiedenis, stratenlijst, monumenten of bedrijven van Sjandybivsjtsjyna zelf. Het boek uit 2020 beschrijft de wijken van Mohyliv als oude gehuchten die met het dorp zijn vergroeid, maar deze wijk staat niet in de lijst die het geeft.",
+        ),
+      },
+      {
+        source: "katottg",
+        text: tx(
+          "Довідник КАТОТТГ теж не має окремого коду для Шандибівщини. Усе, що можна сказати напевно: якщо ця назва живе в селі, вона належить до Могилева, а не до сусідніх сіл громади.",
+          "The KATOTTG directory has no separate code for Shandybivshchyna either. What can be said for certain is this: if the name is used in the village, it belongs to Mohyliv, not to the neighbouring villages of the community.",
+          "De KATOTTG-gids heeft ook geen aparte code voor Sjandybivsjtsjyna. Wat wel vaststaat: als de naam in het dorp leeft, hoort zij bij Mohyliv en niet bij de naburige dorpen van de gemeente.",
+        ),
+      },
+    ],
+  },
+];
+---
+<Base lang={lang} title={t(title)} description={t(lead)} path="/villages/mohyliv/shandybivshchyna/">
+  <div class="wrap">
+    <p class="crumbs">
+      <a href={localePath(lang, "/")}>{t(ui.home)}</a>
+      · <a href={localePath(lang, "/villages/")}>{t(ui.villages)}</a>
+      · <a href={localePath(lang, "/villages/mohyliv/")}>{t(tx("Могилів", "Mohyliv", "Mohyliv"))}</a>
+    </p>
+    <p class="kicker">{t(tx("куток села Могилів", "a quarter of Mohyliv", "een wijk van Mohyliv"))}</p>
+    <h1>{t(title)}</h1>
+    <p class="lede">{t(lead)}</p>
+    <p class="note">{t(tx(
+      "На карті сайту позначки немає: перевірених координат не знайдено.",
+      "The site map has no pin: no verified coordinates were found.",
+      "De kaart van de site heeft geen speld: er zijn geen gecontroleerde coördinaten gevonden.",
+    ))}</p>
+    <div class="prose">
+      {sections.map((section) => (
+        <section id={section.id}>
+          <h2>{t(section.title)}</h2>
+          {section.items.map((item) => (
+            <p class="fact">
+              {item.legend ? <strong>{t(tx("Переказ. ", "Tradition. ", "Overlevering. "))}</strong> : null}
+              {t(item.text)} <SourceLink id={item.source} lang={lang} />
+            </p>
+          ))}
+        </section>
+      ))}
+      <section id="sources">
+        <h2>{t(ui.sources)}</h2>
+        <ul class="place-list">
+          <li><a href="https://uk.wikipedia.org/wiki/Могилівська_сільська_громада">Могилівська сільська громада, українська Вікіпедія</a></li>
+          <li><a href="https://uk.wikipedia.org/wiki/Могилів_(село)">Могилів (село), українська Вікіпедія</a></li>
+          <li><a href="https://esu.com.ua/article-69550">Могилів, Енциклопедія сучасної України</a></li>
+          <li><a href="https://mogylivskaotg.gov.ua/storage/static-pages/documents/848ef00a426d6a3e8aa42279f44682fb.pdf">Паспорт Могилівської громади, 1 січня 2021</a></li>
+          <li><a href="https://directory.org.ua/territories/UA12020110000034205">Довідник КАТОТТГ, код UA12020110000034205</a></li>
+          <li><a href="https://lira.dp.ua/pdf/mogil%D1%96v-nash-kozaczkij.pdf">Леся Степовичка, «Могилів наш козацький», Дніпро: ЛІРА, 2020, PDF</a></li>
+          <li><a href="https://www.openstreetmap.org/search?query=%D0%A8%D0%B0%D0%BD%D0%B4%D0%B8%D0%B1%D1%96%D0%B2%D1%89%D0%B8%D0%BD%D0%B0">Пошук OpenStreetMap за назвою «Шандибівщина»</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</Base>

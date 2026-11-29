@@ -6,7 +6,7 @@ import { localePath } from "../../lib/urls";
 import { villageBySlug, villagesInGroup } from "../../data/villages";
 import OfficeCard from "../OfficeCard.astro";
 import { FOLDERS, folderLabel, googleUrl, osmUrl, placesForSlug } from "../../data/places";
-import type { Lang } from "../../data/types";
+import { tx, type Lang } from "../../data/types";
 
 interface Props { lang: Lang; slug: string; }
 const { lang, slug } = Astro.props;
@@ -39,6 +39,17 @@ const here = placesForSlug(village.slug);
       ))}
     </nav>
     {village.slug === "mohyliv" && <OfficeCard lang={lang} />}
+    {village.slug === "mohyliv" && (
+      <p class="note">
+        <a href={localePath(lang, "/villages/mohyliv/shandybivshchyna/")}>{t(tx("Шандибівщина", "Shandybivshchyna", "Sjandybivsjtsjyna"))}</a>
+        {" — "}
+        {t(tx(
+          "місцева назва частини села. Окремого населеного пункту в реєстрах немає.",
+          "a local name for a part of the village. The registers do not list it as a settlement.",
+          "een lokale naam voor een deel van het dorp. De registers noemen het niet als plaats.",
+        ))}
+      </p>
+    )}
     <div class="prose">
       {village.sections.map((section) => (
         <section id={section.id}>

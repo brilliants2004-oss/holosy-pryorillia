@@ -10,6 +10,8 @@ export const SOURCES: Record<string, Source> = {
   "mohyliv-top": { id: "mohyliv-top", title: "Могилів: туристичний сайт громади", href: "https://mohyliv.top" },
   "fb-mohyliv": { id: "fb-mohyliv", title: "Могилівська громада у Facebook", href: "https://www.facebook.com/hromada.mohyliv" },
   "book": { id: "book", title: "Книга «Могилів наш козацький» (2020), PDF", href: "https://lira.dp.ua/pdf/mogil%D1%96v-nash-kozaczkij.pdf" },
+  "katottg": { id: "katottg", title: "Могилівська громада, довідник КАТОТТГ", href: "https://directory.org.ua/territories/UA12020110000034205" },
+  "osm-search": { id: "osm-search", title: "Пошук «Шандибівщина» в OpenStreetMap", href: "https://www.openstreetmap.org/search?query=%D0%A8%D0%B0%D0%BD%D0%B4%D0%B8%D0%B1%D1%96%D0%B2%D1%89%D0%B8%D0%BD%D0%B0" },
   "wiki-tsarychanka": { id: "wiki-tsarychanka", title: "Царичанка, Вікіпедія", href: "https://uk.wikipedia.org/wiki/Царичанка_(селище)" },
   "wiki-raion": { id: "wiki-raion", title: "Царичанський район, Вікіпедія", href: "https://uk.wikipedia.org/wiki/Царичанський_район" },
   "hist-tsarychanka": { id: "hist-tsarychanka", title: "Історична довідка Царичанської громади", href: "https://tsarichanka-gromada.gov.ua/istorichna-dovidka-20-35-58-16-02-2025/" },
@@ -125,7 +127,6 @@ export const SOURCES: Record<string, Source> = {
   "yt-harvest": { id: "yt-harvest", title: "Врожай Могилівської громади", href: "https://www.youtube.com/watch?v=Dv1Rm-SH1cQ" },
   "yt-boxwood": { id: "yt-boxwood", title: "Самшитовий тризуб, 34 канал", href: "https://www.youtube.com/watch?v=x2vnDKAMwJc" },
   "yt-history": { id: "yt-history", title: "Історичний поступ Царичанського району", href: "https://www.youtube.com/watch?v=CVB_Rf85Z9Y" },
-  "katottg": { id: "katottg", title: "Могилівська громада, довідник КАТОТТГ", href: "https://directory.org.ua/territories/UA12020110000034205" },
   "litsa": { id: "litsa", title: "Керівник СОК «Перший ягідний»", href: "https://litsa.com.ua/47938/" },
 };
 
