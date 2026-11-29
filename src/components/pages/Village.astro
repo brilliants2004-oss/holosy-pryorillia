@@ -4,6 +4,7 @@ import SourceLink from "../SourceLink.astro";
 import { groupLabel, kindLabel, pick, ui } from "../../i18n/ui";
 import { localePath } from "../../lib/urls";
 import { villageBySlug, villagesInGroup } from "../../data/villages";
+import OfficeCard from "../OfficeCard.astro";
 import { FOLDERS, folderLabel, googleUrl, osmUrl, placesForSlug } from "../../data/places";
 import type { Lang } from "../../data/types";
 
@@ -37,6 +38,7 @@ const here = placesForSlug(village.slug);
         </a>
       ))}
     </nav>
+    {village.slug === "mohyliv" && <OfficeCard lang={lang} />}
     <div class="prose">
       {village.sections.map((section) => (
         <section id={section.id}>

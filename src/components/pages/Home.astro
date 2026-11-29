@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import OfficeCard from "../OfficeCard.astro";
 import VillageBoard from "../VillageBoard.astro";
 import { pick, ui } from "../../i18n/ui";
 import { localePath } from "../../lib/urls";
@@ -29,6 +30,7 @@ const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
         <p>{villages.length} · UA · EN · NL</p>
       </div>
     </section>
+    <OfficeCard lang={lang} />
     <p class="note">{t(ui.factsNote)}</p>
     <section class="section">
       <h2>{t(ui.choose)}</h2>

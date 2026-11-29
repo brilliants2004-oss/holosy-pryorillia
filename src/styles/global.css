@@ -234,7 +234,30 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 0.6rem; }
 @media (max-width: 860px) {
   .map-shell { grid-template-columns: 1fr; }
   #map { min-height: 360px; height: 62vh; }
+  .office { grid-template-columns: 1fr; }
 }
+.office {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1rem;
+  margin: 1.4rem 0;
+  background: linear-gradient(160deg, #1b4a45 0%, #163833 55%, #2a2418 100%);
+  color: #f6f1e7;
+  border-radius: 20px;
+  padding: 1.2rem;
+}
+.office h2, .office .kicker { color: #f3d48a; }
+.office p { margin: 0.35rem 0; }
+.office .btn { background: #f3d48a; color: #1c2420; }
+.office .btn.ghost { background: transparent; color: #f6f1e7; border-color: #f3d48a; }
+.office .btn.ghost:hover { background: rgba(243, 212, 138, 0.12); color: #f6f1e7; }
+.office-frame { width: 100%; min-height: 220px; border: 0; border-radius: 14px; }
+.office.compact { display: block; padding: 0; background: none; color: inherit; margin: 0; }
+.office.compact h2, .office.compact .kicker { color: var(--clay); }
+.office.compact .btn { background: var(--river); color: white; }
+.office-marker { background: none; border: 0; }
+.office-pin { width: 52px; height: 64px; filter: drop-shadow(0 6px 8px rgba(28, 36, 32, 0.35)); }
+.office-pin svg { display: block; width: 52px; height: 64px; }
 
 @media (max-width: 860px) {
   .brand small { display: none; }

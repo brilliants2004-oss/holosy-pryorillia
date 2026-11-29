@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { folderLabel, FOLDERS, places } from "../../data/places";
+import { office } from "../../data/office";
 import { pick, ui } from "../../i18n/ui";
 import type { Lang } from "../../data/types";
 
@@ -32,9 +33,15 @@ const payload = places.map((place) => ({
   <div class="wrap">
     <h1>{t(ui.map)}</h1>
     <p class="lede">{t(ui.mapLead)}</p>
+    <p><a href={office.googleMap}>{t(ui.googleMap)}</a></p>
     <div class="map-shell">
       <fieldset class="layers">
         <legend>{t(ui.layers)}</legend>
+        <label>
+          <input type="checkbox" data-layer="office" checked />
+          <span class="swatch" style="background:#f3d48a"></span>
+          <span>{t(ui.officeLayer)}</span>
+        </label>
         {FOLDERS.map((folder) => (
           <label>
             <input type="checkbox" data-layer={folder} checked />
@@ -47,7 +54,7 @@ const payload = places.map((place) => ({
     </div>
   </div>
   <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script define:vars={{ payload, base, colors, folders: FOLDERS, labels: Object.fromEntries(FOLDERS.map((folder) => [folder, t(folderLabel[folder])])), villageWord: t(ui.place), addressWord: t(ui.address), pageWord: t(ui.villagePage), osmWord: t(ui.openStreetMap) }}>
+  <script define:vars={{ payload, base, colors, folders: FOLDERS, villageWord: t(ui.place), addressWord: t(ui.address), pageWord: t(ui.villagePage), osmWord: t(ui.openStreetMap), officeLat: office.lat, officeLon: office.lon, officeName: t(ui.officeName), officeAddress: t(ui.officeAddress), officeBlurb: t(ui.officeBlurb), youtube: office.youtube, googleMap: office.googleMap, youtubeWord: t(ui.watchChannel), googleWord: t(ui.googleMap) }}>
     const map = L.map("map", { scrollWheelZoom: true });
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
@@ -55,7 +62,6 @@ const payload = places.map((place) => ({
     }).addTo(map);
     const groups = {};
     folders.forEach((folder) => { groups[folder] = L.layerGroup().addTo(map); });
-    const bounds = [];
     function esc(value) {
       return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
     }
@@ -74,14 +80,28 @@ const payload = places.map((place) => ({
         `<p><strong>${esc(place.name)}</strong></p><p>${esc(villageWord)}: ${esc(place.village)}</p>${address}${page}<p><a href="${osm}">${esc(osmWord)}</a></p>`
       );
       marker.addTo(groups[place.folder]);
-      bounds.push([place.lat, place.lon]);
     });
-    if (bounds.length) map.fitBounds(bounds, { padding: [24, 24] });
+    const officeLayer = L.layerGroup().addTo(map);
+    const officeIcon = L.divIcon({
+      className: "office-marker",
+      iconSize: [52, 64],
+      iconAnchor: [26, 60],
+      popupAnchor: [0, -56],
+      html: `<div class="office-pin"><svg viewBox="0 0 52 64" aria-hidden="true"><path d="M26 62c12-14 20-24 20-34a20 20 0 1 0-40 0c0 10 8 20 20 34z" fill="#1b4a45"/><circle cx="26" cy="26" r="13" fill="#f3d48a"/><path d="M26 16l2.6 6.2 6.6.6-5 4.4 1.5 6.4L26 30.2 20.3 33.6 21.8 27.2l-5-4.4 6.6-.6z" fill="#1b4a45"/></svg></div>`,
+    });
+    const officeMarker = L.marker([officeLat, officeLon], { icon: officeIcon, zIndexOffset: 2000, keyboard: true });
+    officeMarker.bindPopup(
+      `<p><strong>${esc(officeName)}</strong></p><p>${esc(addressWord)}: ${esc(officeAddress)}</p><p>${esc(officeBlurb)}</p><p><a href="${youtube}">${esc(youtubeWord)}</a></p><p><a href="${googleMap}">${esc(googleWord)}</a></p>`
+    );
+    officeMarker.addTo(officeLayer);
+    map.setView([officeLat, officeLon], 12);
+    map.whenReady(() => officeMarker.openPopup());
     document.querySelectorAll("[data-layer]").forEach((input) => {
       input.addEventListener("change", () => {
         const folder = input.getAttribute("data-layer");
-        if (input.checked) groups[folder].addTo(map);
-        else map.removeLayer(groups[folder]);
+        const layer = folder === "office" ? officeLayer : groups[folder];
+        if (input.checked) layer.addTo(map);
+        else map.removeLayer(layer);
       });
     });
   </script>

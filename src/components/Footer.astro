@@ -1,12 +1,24 @@
 ---
+import { office } from "../data/office";
 import { pick, ui } from "../i18n/ui";
+import { localePath } from "../lib/urls";
 import type { Lang } from "../data/types";
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
+const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
 ---
 <footer class="site-footer">
   <div class="wrap">
-    <p>{pick(ui.factsNote, lang)}</p>
-    <p><a href="https://www.youtube.com/@golosi.prioryllia">{pick(ui.watchChannel, lang)}</a></p>
+    <p>
+      <strong>{t(ui.officeName)}</strong><br />
+      {t(ui.officeAddress)}<br />
+      {t(ui.officeBlurb)}
+    </p>
+    <p>
+      <a href={localePath(lang, "/map/")}>{t(ui.openOnMap)}</a>
+      · <a href={office.googleMap}>{t(ui.googleMap)}</a>
+      · <a href={office.youtube}>{t(ui.watchChannel)}</a>
+    </p>
+    <p>{t(ui.factsNote)}</p>
   </div>
 </footer>
