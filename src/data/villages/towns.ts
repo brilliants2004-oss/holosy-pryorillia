@@ -337,12 +337,6 @@ export const townVillages: Village[] = [
         ),
       ]),
       sec("stay", "Садиба", "A place to stay", "Een plek om te verblijven", [
-        f(
-          "У каталозі баз відпочинку Царичанщини зазначена садиба «Шинок» у Супині, телефон +380 98 349 03 05. Перед приїздом номер варто перевірити.",
-          "The catalogue of holiday bases in the Tsarychanka area lists the Shynok homestead in Supyna, phone +380 98 349 03 05. Check the number before you travel.",
-          "De catalogus van recreatieparken in de streek Tsarytsjanka vermeldt hoeve Sjynok in Soepyna, telefoon +380 98 349 03 05. Controleer het nummer voor u reist.",
-          "promisto",
-        ),
       ]),
     ],
     videos: [],
@@ -373,12 +367,6 @@ export const townVillages: Village[] = [
           "Kobeliaky stands on the Vorskla where the Kobeliachka joins it. The town is marked on maps of the 1620s and 1630s. From 1648 it was a fortified company centre of the Poltava Regiment. It is now the centre of the Kobeliaky urban community in Poltava district.",
           "Kobeljaky ligt aan de Vorskla bij de monding van de Kobeljatsjka. De stad staat op kaarten uit de jaren 1620–1630. Vanaf 1648 was het een versterkt sotnja-centrum van het Poltava-regiment. Nu is het het centrum van de stadsgemeente Kobeljaky in het district Poltava.",
           "wiki-kobeliaky",
-        ),
-        f(
-          "Серед уродженців — кібернетик Олексій Івахненко, композитор і бандурист Григорій Китастий, лікар Микола Касьян і актор Євген Золотаренко. 1991 року тут заснували гурт «The ВЙО». Тижневик «ЕХО» виходить у Кобеляках: вул. Михайлівська, 51, телефон (097) 903-92-67.",
-          "People born here include the cybernetics scientist Oleksii Ivakhnenko, the composer and bandurist Hryhorii Kytastyi, the physician Mykola Kasian and the actor Yevhen Zolotarenko. The band «The ВЙО» was founded here in 1991. The weekly «ЕХО» is published in Kobeliaky: Mykhailivska St 51, phone (097) 903-92-67.",
-          "Hier geboren zijn cyberneticus Oleksij Ivachnenko, componist en banduraspeler Hryhorij Kytastyj, arts Mykola Kasjan en acteur Jevhen Zolotarenko. De band «The ВЙО» is hier in 1991 opgericht. Het weekblad «ЕХО» verschijnt in Kobeljaky: Mychajlivska 51, telefoon (097) 903-92-67.",
-          "exo-about",
         ),
       ]),
     ],

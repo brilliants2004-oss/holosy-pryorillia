@@ -6,7 +6,7 @@ import type { Lang } from "../../data/types";
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
-const list = Object.values(SOURCES).sort((a, b) => a.title.localeCompare(b.title, "uk"));
+const list = Object.values(SOURCES).filter(s=>!/(?:openstreetmap|nominatim|google\.com\/maps|map\.land|directory\.org|maps\.app)/i.test(s.href)).sort((a, b) => a.title.localeCompare(b.title, "uk"));
 ---
 <Base lang={lang} title={t(ui.sources)} description={t(ui.factsNote)} path="/sources/">
   <div class="wrap">

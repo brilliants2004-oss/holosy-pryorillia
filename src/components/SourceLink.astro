@@ -7,4 +7,4 @@ const { id, lang } = Astro.props;
 const source = SOURCES[id];
 if (!source) throw new Error(`Missing source ${id}`);
 ---
-<a class="src" href={source.href}>{pick(ui.source, lang)}: {source.title}</a>
+{!/(?:openstreetmap|nominatim|google\.com\/maps|map\.land|maps\.app)/i.test(source.href) && <a class="src" href={source.href}>{pick(ui.source, lang)}: {source.title}</a>}

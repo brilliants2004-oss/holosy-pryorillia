@@ -89,12 +89,6 @@ export const coreVillages: Village[] = [
       ]),
       sec("school", "Школа", "School", "School", [
         f(
-          "Могилівський ліцей імені І. М. Шишканя — опорний заклад із початковою школою та гімназією. Адреса: вул. Костичева, 1А. Телефон (05690) 2-41-16. Сайт mogiliv.klasna.com.",
-          "Mohyliv Lyceum named after I. M. Shyshkan is a hub school with a primary school and a gymnasium. Address: Kostycheva St 1A. Phone (05690) 2-41-16. Site: mogiliv.klasna.com.",
-          "Het lyceum I. M. Sjysjkan van Mohyliv is een steunpuntschool met basisschool en gymnasium. Adres: Kostytsjeva 1A. Telefoon (05690) 2-41-16. Site: mogiliv.klasna.com.",
-          "aikom",
-        ),
-        f(
           "Шкільне лісництво заснував 1970 року вчитель біології та географії Олексій Панасович Вівташ: 20 га лісу, 2 га розсадника, заказник лікарських рослин. З 1987 по 2017 рік його вела Тамара Володимирівна Назаренко. 2001 року школа посіла 1 місце на Всеукраїнському зльоті учнівських лісництв.",
           "Biology and geography teacher Oleksii Panasovych Vivtash founded the school forestry in 1970: 20 ha of forest, a 2 ha nursery and a medicinal-plant reserve. Tamara Volodymyrivna Nazarenko led it from 1987 to 2017. In 2001 the school took first place at the national rally of school forestries.",
           "Leraar biologie en aardrijkskunde Oleksij Panasovytsj Vivtasj stichtte de schoolbosbouw in 1970: 20 ha bos, 2 ha kwekerij en een kruidenreservaat. Tamara Volodymyivna Nazarenko leidde die van 1987 tot 2017. In 2001 werd de school eerste op de landelijke bijeenkomst van schoolbosbouwen.",
@@ -108,26 +102,8 @@ export const coreVillages: Village[] = [
           "Een nieuwe huisartsenpraktijk opende op 5 augustus 2021: twee huisartsen, een aparte ingang voor ouders met kinderen en een vaccinatiekamer.",
           "yt-clinic",
         ),
-        f(
-          "У селі працює геріатричний пансіонат. Найближча лікарня — Царичанська центральна, вул. Царичанська, 134А, телефон (05690) 3-21-76.",
-          "The village has a geriatric boarding home. The nearest hospital is Tsarychanka Central Hospital, Tsarychanska St 134A, phone (05690) 3-21-76.",
-          "In het dorp is een geriatrisch pension. Het dichtstbijzijnde ziekenhuis is het centrale ziekenhuis van Tsarytsjanka, Tsarytsjanska 134A, telefoon (05690) 3-21-76.",
-          "hospital",
-        ),
       ]),
       sec("faith", "Храми", "Churches", "Kerken", [
-        f(
-          "Свято-Воскресенський храм стоїть на вулиці Панікахи. Священник Гавриїл Коробчанський служив у церкві села в 1907–1917 роках.",
-          "The Holy Resurrection Church stands on Panikakha Street. Priest Havryil Korobchanskyi served the village church in 1907–1917.",
-          "De Heilig-Opstandingskerk staat aan de Panikacha-straat. Priester Havryil Korobtsjansky diende de dorpskerk in 1907–1917.",
-          "esu-mohyliv",
-        ),
-        f(
-          "Храм ікони Божої Матері «Семистрільна» (вул. Центральна, 63-В) закладено 2016 року й освячено 28 вересня 2021 року.",
-          "The church of the 'Seven Arrows' icon of the Mother of God (Tsentralna St 63-V) was founded in 2016 and consecrated on 28 September 2021.",
-          "De kerk van de icoon 'Zevenpijlige' (Tsentralna 63-V) werd in 2016 gesticht en op 28 september 2021 gewijd.",
-          "uoc-seven",
-        ),
         f(
           "Церква «Нове Життя» (християни віри євангельської) працює в Могилеві. 11 серпня 2024 року в колишній лікарні відкрито Дім молитви і ветеранський центр для реабілітації військових та їхніх сімей.",
           "The «Нове Життя» Evangelical church works in Mohyliv. On 11 August 2024 a House of Prayer and a veterans' centre for the rehabilitation of soldiers and their families opened in the former hospital.",
@@ -136,30 +112,6 @@ export const coreVillages: Village[] = [
         ),
       ]),
       sec("farms", "Господарства", "Farms and makers", "Bedrijven", [
-        f(
-          "Насіннєвий завод MAS Seeds Україна (у селі його звуть «Майсадур») стоїть на вул. Луганській, 50. Французька кооперативна група Maïsadour збудувала його 2010 року; другу чергу введено 27 серпня 2014 року. Завод доробляє насіння кукурудзи, соняшнику й ріпаку.",
-          "The MAS Seeds Ukraine plant (villagers call it 'Maisadur') stands at Luhanska St 50. The French cooperative Maïsadour built it in 2010; the second phase opened on 27 August 2014. It finishes maize, sunflower and rapeseed seed.",
-          "De zaadfabriek MAS Seeds Oekraïne (in het dorp 'Majsadoer') staat aan Loehanska 50. De Franse coöperatie Maïsadour bouwde haar in 2010; de tweede fase ging op 27 augustus 2014 open. Ze bewerkt zaad van maïs, zonnebloem en koolzaad.",
-          "masseeds",
-        ),
-        f(
-          "Кооператив «Перший ягідний» (вул. Центральна, 58А) створено 2017 року за ініціативою Андрія Оселедця: малина, полуниця, ожина, лохина та інші ягоди, близько 30 га і 12 виробників. Телефон +38 067 397 38 63. Фестиваль ягід проходив 21 вересня 2019 року.",
-          "The «Перший ягідний» cooperative (Tsentralna St 58A) was founded in 2017 on the initiative of Andrii Oseledets: raspberries, strawberries, blackberries, blueberries and other berries, about 30 ha and 12 growers. Phone +38 067 397 38 63. A berry festival was held on 21 September 2019.",
-          "Coöperatie «Перший ягідний» (Tsentralna 58A) ontstond in 2017 op initiatief van Andrij Oseledets: frambozen, aardbeien, bramen, blauwe bessen en andere vruchten, circa 30 ha en 12 telers. Telefoon +38 067 397 38 63. Het bessenfestival was op 21 september 2019.",
-          "exo-berries",
-        ),
-        f(
-          "Винарня «Дрюківські вина» Юрія Колесника (вул. Приорільська, 7) робить крафтові сухі вина. Дегустації — п'ятницею, суботою і неділею за записом. Телефони +380 67 561 36 69 і +380 99 366 08 62.",
-          "Yurii Kolesnyk's «Дрюківські вина» winery (Pryorilska St 7) makes craft dry wines. Tastings are on Friday, Saturday and Sunday by appointment. Phones +380 67 561 36 69 and +380 99 366 08 62.",
-          "Wijnmakerij «Дрюківські вина» van Joerij Kolesnyk (Pryorilska 7) maakt ambachtelijke droge wijnen. Proeverijen zijn op vrijdag, zaterdag en zondag op afspraak. Telefoon +380 67 561 36 69 en +380 99 366 08 62.",
-          "wine-site",
-        ),
-        f(
-          "ПП «Сирота» (вул. Приорільська, 30) виробляє і переробляє молоко. Телефони +38 067 719 45 50 і +38 050 971 57 00.",
-          "«Сирота» (Pryorilska St 30) produces and processes milk. Phones +38 067 719 45 50 and +38 050 971 57 00.",
-          "«Сирота» (Pryorilska 30) produceert en verwerkt melk. Telefoon +38 067 719 45 50 en +38 050 971 57 00.",
-          "syrota",
-        ),
       ]),
       sec("sport", "Футбол", "Football", "Voetbal", [
         f(
@@ -237,12 +189,6 @@ export const coreVillages: Village[] = [
           "An 1869 map marks 'Driukivka farmstead'. In the village book it is a former Cossack winter camp, now a quarter of Mohyliv, not a separate village.",
           "Op een kaart van 1869 staat 'hoeve Drjoekivka'. In het dorpsboek is het een voormalig kozakkenwinterverblijf, nu een wijk van Mohyliv en geen apart dorp.",
           "book",
-        ),
-        f(
-          "Юрій Колесник вирощує виноград і робить сухі вина сортів Каберне, Рислінг, Ркацителі, Мускат Оттонель, Цитронний Магарача та інших. Дегустації щоп'ятниці, щосуботи й щонеділі за записом. Телефони +380 67 561 36 69 і +380 99 366 08 62. Сайт driukivskivyna.com.",
-          "Yurii Kolesnyk grows grapes and makes dry wines from Cabernet, Riesling, Rkatsiteli, Muscat Ottonel, Citronny Magarach and other varieties. Tastings are Friday, Saturday and Sunday by appointment. Phones +380 67 561 36 69 and +380 99 366 08 62. Site: driukivskivyna.com.",
-          "Joerij Kolesnyk teelt druiven en maakt droge wijnen van Cabernet, Riesling, Rkatsiteli, Muscat Ottonel, Citronny Magaratsj en andere rassen. Proeverijen zijn vrijdag, zaterdag en zondag op afspraak. Telefoon +380 67 561 36 69 en +380 99 366 08 62. Site: driukivskivyna.com.",
-          "epravda-wine",
         ),
       ]),
     ],

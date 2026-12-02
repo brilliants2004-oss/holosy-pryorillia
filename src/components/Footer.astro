@@ -1,25 +1,7 @@
 ---
-import { office } from "../data/office";
-import { pick, ui } from "../i18n/ui";
+import { pick, ui, } from "../i18n/ui";
 import { localePath } from "../lib/urls";
 import type { Lang } from "../data/types";
-interface Props { lang: Lang; }
-const { lang } = Astro.props;
-const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
+const {lang}=Astro.props as {lang:Lang};
 ---
-<footer class="site-footer">
-  <div class="wrap">
-    <p>
-      <strong>{t(ui.officeName)}</strong><br />
-      {t(ui.officeAddress)}<br />
-      {t(ui.officeBlurb)}
-    </p>
-    <p>
-      <a href={localePath(lang, "/map/")}>{t(ui.openOnMap)}</a>
-      · <a href={localePath(lang, "/transparency/")}>{t(ui.transparency)}</a>
-      · <a href={office.googleMap}>{t(ui.googleMap)}</a>
-      · <a href={office.youtube}>{t(ui.watchChannel)}</a>
-    </p>
-    <p>{t(ui.factsNote)}</p>
-  </div>
-</footer>
+<footer class="site-footer"><div class="wrap"><p><strong>{pick(ui.siteName,lang)}</strong></p><p>{{uk:"Де б ми не були, Приорілля завжди живе в нас.",en:"Wherever we are, Pryorillia lives in us.",nl:"Waar we ook zijn, Pryorillia leeft in ons."}[lang]}</p><p><a href={localePath(lang,"/videos/")}>{{uk:"Відеотека",en:"Videos",nl:"Video’s"}[lang]}</a> · <a href={localePath(lang,"/community/")}>{{uk:"Оголошення",en:"Notices",nl:"Berichten"}[lang]}</a> · <a href="https://www.youtube.com/@golosi.prioryllia?sub_confirmation=1">{pick(ui.watchChannel,lang)}</a></p><p>{pick(ui.factsNote,lang)}</p></div></footer>

@@ -1,31 +1,5 @@
 ---
-import { office, officeEmbed } from "../data/office";
-import { pick, ui } from "../i18n/ui";
-import { localePath } from "../lib/urls";
-import type { Lang } from "../data/types";
-
-interface Props { lang: Lang; compact?: boolean; }
-const { lang, compact = false } = Astro.props;
-const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
+import type {Lang} from "../data/types";
+const {lang}=Astro.props as {lang:Lang};
 ---
-<section class:list={["office", { compact }]} id="office">
-  <div>
-    <p class="kicker">{t(ui.ourOffice)}</p>
-    {compact ? <h2>{t(ui.officeName)}</h2> : <h2>{t(ui.officeName)}</h2>}
-    <p>{t(ui.officeBlurb)}</p>
-    <p><strong>{t(ui.address)}:</strong> {t(ui.officeAddress)}</p>
-    <div class="actions">
-      <a class="btn" href={localePath(lang, "/map/")}>{t(ui.openOnMap)}</a>
-      <a class="btn ghost" href={office.googleMap}>{t(ui.googleMap)}</a>
-      <a class="btn ghost" href={office.youtube}>{t(ui.watchChannel)}</a>
-    </div>
-  </div>
-  {!compact && (
-    <iframe
-      class="office-frame"
-      title={t(ui.officeName)}
-      src={officeEmbed()}
-      loading="lazy"
-    ></iframe>
-  )}
-</section>
+<section><p>{{uk:"Голоси Приорілля",en:"Voices of Pryorillia",nl:"Stemmen van Pryorillia"}[lang]}</p><a href="https://www.youtube.com/@golosi.prioryllia?sub_confirmation=1">YouTube</a></section>

@@ -41,32 +41,8 @@ export const orilVillages: Village[] = [
         ),
       ]),
       sec("sights", "Що побачити", "What to see", "Wat te zien", [
-        f(
-          "Свято-Покровський собор — окраса селища. Працюють комплексний музей історії (вул. Театральна, 16г, телефон (095) 786-71-66) і публічна бібліотека поруч.",
-          "The Holy Protection Cathedral is the town's landmark. The complex history museum (Teatralna St 16g, phone (095) 786-71-66) and the public library stand nearby.",
-          "De Pokrova-kathedraal is het sieraad van de plaats. Het geschiedenismuseum (Teatralna 16g, telefoon (095) 786-71-66) en de openbare bibliotheek liggen ernaast.",
-          "wiki-tsarychanka",
-        ),
-        f(
-          "У селищі працює завод мінеральної води «Царичанська» (вул. Царичанська, 147, телефон (05690) 3-20-81) і редакція газети «Приорільська правда».",
-          "The town has the «Царичанська» mineral-water plant (Tsarychanska St 147, phone (05690) 3-20-81) and the editorial office of the newspaper «Приорільська правда».",
-          "In de plaats werken de mineraalwaterfabriek «Царичанська» (Tsarytsjanska 147, telefoon (05690) 3-20-81) en de redactie van de krant «Приорільська правда».",
-          "water",
-        ),
-        f(
-          "Селищна рада: вул. Залізнична, 10, телефон (05690) 3-22-53. Сайт tsarichanka-gromada.gov.ua.",
-          "The settlement council: Zaliznychna St 10, phone (05690) 3-22-53. Site: tsarichanka-gromada.gov.ua.",
-          "De gemeenteraad: Zaliznytsjna 10, telefoon (05690) 3-22-53. Site: tsarichanka-gromada.gov.ua.",
-          "passport-tsarychanka",
-        ),
       ]),
       sec("faith", "Храм «Нове Життя»", "The «Нове Життя» church", "Kerk «Нове Життя»", [
-        f(
-          "Церква «Нове Життя» в Царичанці діє з 2003 року. Дім молитви на вул. Піонерській, 41а відкрито 2021 року. Пастор — Тарас Герасимчук.",
-          "The «Нове Життя» church in Tsarychanka has worked since 2003. Its House of Prayer at Pionerska St 41a opened in 2021. The pastor is Taras Herasymchuk.",
-          "Kerk «Нове Життя» in Tsarytsjanka bestaat sinds 2003. Het gebedshuis aan Pionerska 41a opende in 2021. De pastor is Taras Herasymtsjoek.",
-          "chve-tsarychanka",
-        ),
       ]),
     ],
     videos: [
@@ -269,12 +245,6 @@ export const orilVillages: Village[] = [
           "The village has a grades 1–9 school, a medical clinic, a culture house and a library. The Zaleliia grades 1–9 school is listed in the national school directory; teaching is in Ukrainian.",
           "In het dorp zijn een school voor de groepen 1–9, een medische post, een cultuurhuis en een bibliotheek. De school van Zalelija staat in de landelijke schoolgids; het onderwijs is in het Oekraïens.",
           "zaleliia-school",
-        ),
-        f(
-          "На сторінці Ляшківської ради: фельдшерсько-акушерський пункт на вул. Центральній, 9е; сільський будинок культури на вул. Центральній, 8; поруч дитячий садок «Веселка». Бібліотека зареєстрована як комунальний заклад культури.",
-          "The Liashkivka council page lists a feldsher post at Tsentralna St 9e, the village culture house at Tsentralna St 8, and the Veselka kindergarten nearby. The library is registered as a municipal culture institution.",
-          "De pagina van de raad van Ljasjkivka noemt een hulppost aan Tsentralna 9e, het cultuurhuis aan Tsentralna 8 en de kleuterschool Veselka ernaast. De bibliotheek is geregistreerd als gemeentelijke cultuurinstelling.",
-          "liashkivka-places",
         ),
         f(
           "Біля села збереглися два бастіони та польові укріплення Української укріпленої лінії 1731–1733 років.",

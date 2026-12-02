@@ -11,14 +11,12 @@ const here = (p: string) => path.replace(/\/$/, "") === p.replace(/\/$/, "");
 const items = [
   ["/", ui.home],
   ["/villages/", ui.villages],
-  ["/map/", ui.map],
   ["/people/", ui.people],
   ["/traditions/", ui.traditions],
-  ["/directory/", ui.directory],
   ["/community/", { uk: "Оголошення", en: "Notices", nl: "Buurtberichten" }],
+  ["/videos/", { uk: "Відеотека", en: "Videos", nl: "Video’s" }],
   ["/poetry/", { uk: "Поезія", en: "Poetry", nl: "Poëzie" }],
   ["/sources/", ui.sources],
-  ["/transparency/", ui.transparency],
   ["/about/", ui.about],
 ] as const;
 ---

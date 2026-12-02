@@ -1,11 +1,10 @@
 ---
+import { archiveVideos } from "../../data/archiveVideos";
 import Base from "../../layouts/Base.astro";
 import SourceLink from "../SourceLink.astro";
 import { groupLabel, kindLabel, pick, ui } from "../../i18n/ui";
 import { localePath } from "../../lib/urls";
 import { villageBySlug, villagesInGroup } from "../../data/villages";
-import OfficeCard from "../OfficeCard.astro";
-import { FOLDERS, folderLabel, googleUrl, osmUrl, placesForSlug } from "../../data/places";
 import { tx, type Lang } from "../../data/types";
 
 interface Props { lang: Lang; slug: string; }
@@ -15,7 +14,6 @@ if (!village) throw new Error(`Unknown village ${slug}`);
 const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
 const siblings = villagesInGroup(village.group);
 const path = `/villages/${village.slug}/`;
-const here = placesForSlug(village.slug);
 ---
 <Base lang={lang} title={t(village.name)} description={t(village.lead)} path={path}>
   <div class="wrap">
@@ -38,7 +36,7 @@ const here = placesForSlug(village.slug);
         </a>
       ))}
     </nav>
-    {village.slug === "mohyliv" && <OfficeCard lang={lang} />}
+
     {village.slug === "mohyliv" && (
       <p class="note">
         <a href={localePath(lang, "/villages/mohyliv/shandybivshchyna/")}>{t(tx("Шандибівщина", "Shandybivshchyna", "Sjandybivsjtsjyna"))}</a>
@@ -61,56 +59,18 @@ const here = placesForSlug(village.slug);
           ))}
         </section>
       ))}
-      <section id="places">
-        <h2>{t(ui.inVillage)}</h2>
-        <p><a href={localePath(lang, "/map/")}>{t(ui.allOnMap)}</a></p>
-        {here.length === 0 ? (
-          <p>{t(ui.inVillageEmpty)}</p>
-        ) : (
-          FOLDERS.map((folder) => {
-            const items = here.filter((place) => place.folder === folder);
-            if (!items.length) return null;
-            return (
-              <div class="place-block">
-                <h3>{t(folderLabel[folder])}</h3>
-                <ul class="place-list">
-                  {items.map((place) => (
-                    <li>
-                      <strong>{place.name}</strong>
-                      {place.address ? <div class="meta">{place.address}</div> : null}
-                      <div class="place-links">
-                        <a href={osmUrl(place.lat, place.lon)}>{t(ui.onMap)}</a>
-                        <a href={googleUrl(place.lat, place.lon)}>{t(ui.googleMaps)}</a>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })
-        )}
-      </section>
+      
       <section id="video">
-        <h2>{t(ui.video)}</h2>
-        {village.videos.length === 0 ? (
-          <p>{t(ui.videoEmpty)}</p>
-        ) : (
-          <>
-            <div class="video-list">
-              {village.videos.map((video) => (
-                <a href={video.href}>{t(video.title)}</a>
-              ))}
-            </div>
-            <p>{t(ui.videoMore)}</p>
-          </>
-        )}
-        <p><a class="btn" href="https://www.youtube.com/@golosi.prioryllia">{t(ui.watchChannel)}</a></p>
-      </section>
+<h2>{t(ui.video)}</h2>
+{archiveVideos.filter(v=>v.villages.includes(village.slug)).map(v=><p><a href={v.href} target="_blank" rel="noopener noreferrer">{v.title} · {v.year}</a></p>)}
+<p><a class="btn" href={localePath(lang,"/videos/")}>{t(tx("Відеотека Приорілля","Pryorillia video library","Videotheek Pryorillia"))}</a></p>
+<p><a href="https://www.youtube.com/@golosi.prioryllia">{t(ui.watchChannel)}</a></p>
+</section>
       {village.links.length > 0 && (
         <section>
           <h2>{t(ui.related)}</h2>
           <div class="video-list">
-            {village.links.map((item) => (
+            {village.links.filter(item=>!/(?:maps|openstreetmap|nominatim|map\.land)/i.test(item.href)).map((item) => (
               <a href={item.href.startsWith("/") ? localePath(lang, item.href) : item.href}>{t(item.label)}</a>
             ))}
           </div>

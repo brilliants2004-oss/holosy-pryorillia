@@ -44,11 +44,7 @@ export const ui = {
   allOnMap: tx("Усі точки на карті", "All points on the map", "Alle punten op de kaart"),
   ourOffice: tx("Наш офіс", "Our office", "Ons kantoor"),
   officeName: tx("Офіс «Голоси Приорілля»", "Voices of Prioryllia office", "Kantoor Stemmen van Pryorillia"),
-  officeAddress: tx(
-    "вулиця Панікахи, 3, с. Могилів, Дніпропетровська обл.",
-    "3 Panikakhy Street, Mohyliv, Dnipropetrovsk oblast",
-    "Panikachastraat 3, Mohyliv, oblast Dnipropetrovsk",
-  ),
+  officeAddress: tx("","",""),
   officeBlurb: tx(
     "Тут збираємо голоси, історії та фото Приорілля.",
     "Here we gather the voices, stories and photos of Pryorillia.",
@@ -79,11 +75,7 @@ export const ui = {
   also: tx("Поруч у цій громаді", "Also in this community", "Ook in deze gemeente"),
   allVillages: tx("Усі села", "All villages", "Alle dorpen"),
   source: tx("джерело", "source", "bron"),
-  factsNote: tx(
-    "Телефони й години краще перевірити перед візитом. Довідник неповний і містить лише публічні контакти закладів.",
-    "Check phones and hours before a visit. The directory is incomplete and lists only public contacts of organisations.",
-    "Controleer telefoon en openingstijden vooraf. De gids is onvolledig en vermeldt alleen openbare contacten van organisaties.",
-  ),
+  factsNote: tx("Адреси, телефони та точні геолокації не публікуємо з міркувань безпеки.","For safety we do not publish addresses, phone numbers or precise locations.","Om veiligheidsredenen publiceren we geen adressen, telefoonnummers of precieze locaties."),
   dirSearch: tx("Пошук у довіднику", "Search the directory", "Zoeken in de gids"),
   dirPh: tx("назва, вулиця, село…", "name, street, village…", "naam, straat, dorp…"),
   place: tx("Населений пункт", "Place", "Plaats"),

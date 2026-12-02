@@ -61,12 +61,6 @@ export const restVillages: Village[] = [
           "Plavesjtsjyna is een dorp van de gemeente Mohyliv, 0,677 km², 62 huishoudens. De raadsnota die Wikipedia aanhaalt, geeft 144 inwoners. Het gemeentepaspoort van 1 januari 2021 geeft 114. Dmytro Javornytsky noemt het dorp Polovnysjtsjyne van de Protovtsjanska-palanka.",
           "wiki-plaveshchyna",
         ),
-        f(
-          "У каталозі баз відпочинку зазначена база «Оріль» у Плавещині, телефон +380 97 368 63 17.",
-          "The catalogue of holiday bases lists the «Оріль» base in Plaveshchyna, phone +380 97 368 63 17.",
-          "De catalogus van recreatieparken vermeldt park «Оріль» in Plavesjtsjyna, telefoon +380 97 368 63 17.",
-          "promisto",
-        ),
       ]),
     ],
     videos: [],
@@ -274,12 +268,6 @@ export const restVillages: Village[] = [
           "Ljasjkivka is het centrum van de gemeente Ljasjkivka in het district Dnipro. Wikipedia geeft 990 inwoners voor 2022. De gemeente ontstond op 14 augustus 2015 uit de raden van Ljasjkivka en Zalelija. Er zijn negen dorpen: Ljasjkivka, Zalelija, Sjarivka, Orlivka, Nazarenky, Netesivka, Lozoevatka, Pomazanivka en Andrijivka.",
           "dia-liashkivka",
         ),
-        f(
-          "Рада: вул. Центральна, 1. Сайт lsilr.otg.dp.gov.ua. У селі є ліцей, дитячий садок «Калинка», будинок культури і бібліотека. Біля села — декоративний сад на 40 га.",
-          "The council is at Tsentralna St 1. Site: lsilr.otg.dp.gov.ua. The village has a lyceum, the Kalynka kindergarten, a culture house and a library. A decorative garden of 40 ha lies near the village.",
-          "De raad zit aan Tsentralna 1. Site: lsilr.otg.dp.gov.ua. In het dorp zijn een lyceum, kleuterschool Kalynka, een cultuurhuis en een bibliotheek. Bij het dorp ligt een siertuin van 40 ha.",
-          "liashkivka-places",
-        ),
       ]),
     ],
     videos: [],
@@ -304,12 +292,6 @@ export const restVillages: Village[] = [
           "Prjadivka is een dorp van de gemeente Tsarytsjanka. Wikipedia geeft 1.577 inwoners voor 2023. De historische nota van de gemeente noemt 1753 bij de jaren waarin dorpen van de streek ontstonden.",
           "wiki-priadivka",
         ),
-        f(
-          "У селі працюють ТОВ «Господар» і ТОВ «Агрофірма Вікторія», обидва на вул. Центральній, 38.",
-          "The village has «Господар» LLC and «Вікторія» farm LLC, both at Tsentralna St 38.",
-          "In het dorp werken «Господар» en landbouwbedrijf «Вікторія», beide aan Tsentralna 38.",
-          "exo-2018",
-        ),
       ]),
     ],
     videos: [],
@@ -330,12 +312,6 @@ export const restVillages: Village[] = [
           "Babajkivka is een dorp van de gemeente Tsarytsjanka, 5,13 km², 604 huishoudens, 1.173 inwoners. Het ligt op de linkeroever van de Oril tegenover Toerove. Een bibliotheekessay verbindt de naam met de kozak Danylo Babaj en plaatst de vaste nederzetting in de 18e eeuw.",
           "libr-leliia",
         ),
-        f(
-          "Історична довідка громади називає 1765 рік датою Бабайківки. У селі працює ТОВ «Царичанське агро» (вул. Свободи, 25).",
-          "The community's historical note gives 1765 as the date for Babaikivka. «Царичанське агро» LLC works in the village (Svobody St 25).",
-          "De historische nota van de gemeente noemt 1765 als jaartal voor Babajkivka. «Царичанське агро» werkt in het dorp (Svobody 25).",
-          "hist-tsarychanka",
-        ),
       ]),
     ],
     videos: [],
@@ -350,12 +326,6 @@ export const restVillages: Village[] = [
     chips: [tx("355 мешканців у паспорті 2026", "355 residents in the 2026 passport", "355 inwoners in het paspoort van 2026")],
     sections: [
       sec("place", "Господарства", "Farms", "Bedrijven", [
-        f(
-          "Михайлівка входить до Царичанської громади. Паспорт громади 2026 року подає 355 мешканців. Історична довідка називає 1770 рік серед дат сіл краю. У селі працюють «Агрофірма Світанок» (вул. Вороного, 1) і СК «Дружба» (вул. Вороного, 39).",
-          "Mykhailivka belongs to the Tsarychanka community. The 2026 community passport lists 355 residents. The historical note includes 1770 among the dates of the region's villages. «Світанок» farm (Voronoho St 1) and the «Дружба» cooperative (Voronoho St 39) work in the village.",
-          "Mychajlivka hoort bij de gemeente Tsarytsjanka. Het gemeentepaspoort van 2026 vermeldt 355 inwoners. De historische nota noemt 1770 bij de jaartallen van de dorpen. In het dorp werken landbouwbedrijf «Світанок» (Voronoho 1) en coöperatie «Дружба» (Voronoho 39).",
-          "passport-tsarychanka",
-        ),
       ]),
     ],
     videos: [],
@@ -370,12 +340,6 @@ export const restVillages: Village[] = [
     chips: [tx("550 мешканців у паспорті 2026", "550 residents in the 2026 passport", "550 inwoners in het paspoort van 2026")],
     sections: [
       sec("place", "Господарства", "Farms", "Bedrijven", [
-        f(
-          "Юр'ївка входить до Царичанської громади. Паспорт 2026 року подає 550 мешканців. Історична довідка відносить виникнення села до першої половини XIX століття. Тут працюють СФГ «Нове», ФГ «Теліпко» (вул. Широка, 25) і ФГ «Гружинскас» (вул. Березівська, 8).",
-          "Yurivka belongs to the Tsarychanka community. The 2026 passport lists 550 residents. The historical note places the village in the first half of the 19th century. The «Нове» farm, the Telipko farm (Shyroka St 25) and the Hruzhynskas farm (Berezivska St 8) work here.",
-          "Joerjivka hoort bij de gemeente Tsarytsjanka. Het paspoort van 2026 vermeldt 550 inwoners. De historische nota plaatst het dorp in de eerste helft van de 19e eeuw. Hier werken boerderij «Нове», boerderij Telipko (Sjyroka 25) en boerderij Hroezjynskas (Berezivska 8).",
-          "hist-tsarychanka",
-        ),
       ]),
     ],
     videos: [],
