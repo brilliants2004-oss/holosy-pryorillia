@@ -40,6 +40,10 @@ const site = Astro.site?.href ?? "https://golosi-prioryllia.pages.dev/";
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1b4a45" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Голоси Приорілля" />
+    <link rel="manifest" href={import.meta.env.BASE_URL+"manifest.webmanifest"} />
+    <link rel="apple-touch-icon" href={import.meta.env.BASE_URL+"icon-192.png"} />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
     {LANGS.map((code) => (
       <link rel="alternate" hreflang={code} href={new URL(localePath(code, path), site).href} />
@@ -53,5 +57,8 @@ const site = Astro.site?.href ?? "https://golosi-prioryllia.pages.dev/";
       <slot />
     </main>
     <Footer lang={lang} />
+    <script define:vars={{base:import.meta.env.BASE_URL}}>
+      if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register(base+"sw.js",{scope:base}).catch(()=>{}));
+    </script>
   </body>
 </html>
