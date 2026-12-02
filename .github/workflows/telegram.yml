@@ -1,0 +1,77 @@
+name: Telegram editorial publisher
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the reviewed message (unchecked = connection check only)"
+        type: boolean
+        default: false
+      message:
+        description: "Reviewed Ukrainian post, without private or sensitive details"
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: telegram-editorial
+  cancel-in-progress: false
+jobs:
+  telegram:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check connection and optionally publish
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          PUBLISH: ${{ inputs.publish }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.request, urllib.error
+          token = os.environ.get("BOT_TOKEN", "").strip()
+          channel = os.environ.get("CHANNEL", "").strip()
+          def fail(message):
+              sys.exit(message)
+          if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
+              fail("Missing or invalid TELEGRAM_BOT_TOKEN secret.")
+          if not re.fullmatch(r"@[A-Za-z0-9_]{5,32}|-100[0-9]+", channel):
+              fail("Missing or invalid TELEGRAM_CHANNEL secret.")
+          def call(method, params=None):
+              req = urllib.request.Request(
+                  "https://api.telegram.org/bot" + token + "/" + method,
+                  data=json.dumps(params or {}).encode(),
+                  headers={"Content-Type": "application/json"},
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      data = json.load(response)
+              except urllib.error.HTTPError as error:
+                  fail("Telegram rejected " + method + " (HTTP " + str(error.code) + ").")
+              except Exception:
+                  fail("Connection failed during " + method + ".")
+              if not data.get("ok"):
+                  fail("Telegram rejected " + method + ".")
+              return data["result"]
+          bot = call("getMe")
+          if bot.get("username", "").lower() != "holosy_pryorillia_bot":
+              fail("Wrong bot. No publication performed.")
+          chat = call("getChat", {"chat_id": channel})
+          if chat.get("type") != "channel" or chat.get("title", "").strip() != "Голоси Приорілля":
+              fail("Target is not the expected channel. No publication performed.")
+          member = call("getChatMember", {"chat_id": chat["id"], "user_id": bot["id"]})
+          if member.get("status") != "administrator" or not member.get("can_post_messages"):
+              fail("Give the bot permission to post messages in the channel.")
+          print("Bot and channel connection verified.")
+          if os.environ.get("PUBLISH", "").lower() != "true":
+              print("Check only: no message sent.")
+              sys.exit(0)
+          message = os.environ.get("MESSAGE", "").strip()
+          if not message or len(message.encode("utf-16-le")) // 2 > 4096:
+              fail("Enter a reviewed message of 1–4096 characters.")
+          if re.search(r"(?i)(?:\+38\s?0|\b0\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}\b|\b(?:вул\.|вулиця|адреса\s*:)|maps\.google|google\.com/maps|openstreetmap|\b\d{2}\.\d{4,}\s*[,;]\s*\d{2}\.\d{4,})", message):
+              fail("Possible contact or location details. Review the message.")
+          result = call("sendMessage", {"chat_id": chat["id"], "text": message, "link_preview_options": {"is_disabled": True}})
+          print("Published successfully. Message ID:", result["message_id"])
+          PY
