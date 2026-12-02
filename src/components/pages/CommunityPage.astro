@@ -1,0 +1,43 @@
+---
+import Base from "../../layouts/Base.astro";
+import type { Lang } from "../../data/types";
+import { localePath } from "../../lib/urls";
+const { lang } = Astro.props as { lang: Lang };
+const c={
+uk:{title:"Оголошення Приорілля",lead:"Взаємодопомога, події та життя громади.",empty:"Пілотний розділ. Перевірених оголошень поки немає.",prepare:"Підготувати оголошення",cat:"Категорія",place:"Населений пункт",name:"Заголовок",desc:"Опис",categories:["Віддам безкоштовно","Потрібна допомога","Події громади","Куплю","Продам","Робота","Послуги","Реклама"],privacy:"Не зазначайте приватних адрес, телефонів, координат, персональних даних, військових об’єктів або переміщень. Не надсилайте фото з геомітками.",consent:"Підтверджую, що текст не містить приватних та чутливих даних.",note:"Безкоштовні некомерційні повідомлення можна подати через GitHub (потрібен акаунт). Заявка там публічна. Редакція перевірить її перед додаванням на сайт. Комерційні оголошення поки можна лише зберегти як чернетку. Приватний прийом заявок, фото, оплата та автопублікація ще не підключені.",save:"Зберегти чернетку",submit:"Відкрити публічну заявку",saved:"Чернетку збережено. Нічого не надіслано.",other:"Інше Приорілля",share:"Поділитися у Facebook",sub:"Підписатися на YouTube"},
+en:{title:"Community notices",lead:"Mutual aid, events and community life.",empty:"Pilot section. No reviewed notices yet.",prepare:"Prepare a notice",cat:"Category",place:"Settlement",name:"Title",desc:"Description",categories:["Give away for free","Request help","Community events","Want to buy","For sale","Jobs","Services","Advertising"],privacy:"Do not include private addresses, phone numbers, coordinates, personal data or military locations and movements. Do not send geotagged photos.",consent:"I confirm the text contains no private or sensitive data.",note:"Free noncommercial notices may be submitted through GitHub (account required). Submissions there are public. Editors review them before adding them to the website. Commercial notices can only be saved as drafts for now. Private submissions, photos, payments and auto-posting are not connected.",save:"Save draft",submit:"Open public submission",saved:"Draft saved. Nothing was submitted.",other:"Other Pryorillia",share:"Share on Facebook",sub:"Subscribe on YouTube"},
+nl:{title:"Buurtberichten",lead:"Hulp, evenementen en het dorpsleven.",empty:"Proefrubriek. Nog geen gecontroleerde berichten.",prepare:"Bericht voorbereiden",cat:"Categorie",place:"Plaats",name:"Titel",desc:"Beschrijving",categories:["Gratis weggeven","Hulp gevraagd","Buurtactiviteiten","Gezocht","Te koop","Werk","Diensten","Reclame"],privacy:"Vermeld geen privéadressen, telefoonnummers, coördinaten, persoonsgegevens of militaire locaties en bewegingen. Stuur geen foto's met geotags.",consent:"Ik bevestig dat de tekst geen privé- of gevoelige gegevens bevat.",note:"Gratis niet-commerciële berichten kunnen via GitHub worden ingediend (account vereist). Inzendingen zijn openbaar. De redactie controleert ze voordat ze op de site verschijnen. Commerciële berichten kunnen voorlopig alleen als concept worden opgeslagen. Privé-inzendingen, foto's, betalingen en automatische publicatie zijn nog niet aangesloten.",save:"Concept opslaan",submit:"Open openbare inzending",saved:"Concept opgeslagen. Niets verzonden.",other:"Overig Pryorillia",share:"Delen op Facebook",sub:"Abonneren op YouTube"}
+}[lang];
+const places=["Могилів","Царичанка","Лозуватка","Дубове","Китайгород","Петриківка",c.other];
+const url=new URL(localePath(lang,"/community/"),Astro.site).href;
+---
+<Base lang={lang} title={c.title} description={c.lead} path="/community/">
+<div class="wrap"><p class="kicker">Голоси Приорілля</p><h1>{c.title}</h1><p class="lede">{c.lead}</p>
+<div class="tags">{c.categories.map(x=><span>{x}</span>)}</div><p class="note">{c.empty}</p>
+<section class="panel"><h2>{c.prepare}</h2><p>{c.note}</p>
+<form id="notice-form" data-saved={c.saved}>
+<label>{c.cat}<select name="category">{c.categories.map((x,i)=><option value={i}>{x}</option>)}</select></label>
+<label>{c.place}<select name="place">{places.map(x=><option>{x}</option>)}</select></label>
+<label>{c.name}<input name="title" maxlength="80" required /></label><label>{c.desc}<textarea name="description" rows="5" maxlength="600" required></textarea></label>
+<p class="note">{c.privacy}</p><label class="confirm"><input type="checkbox" required />{c.consent}</label>
+<div class="actions"><button type="submit" class="btn">{c.save}</button><button type="button" class="btn ghost" id="notice-send">{c.submit}</button></div><p role="status" id="notice-status"></p></form></section>
+<div class="actions section"><a class="btn ghost" href={"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url)} target="_blank" rel="noopener noreferrer">{c.share}</a><a class="btn" href="https://www.youtube.com/@golosi.prioryllia?sub_confirmation=1">{c.sub}</a></div>
+</div></Base>
+<style>
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}.tags span{border:1px solid #b8c9bf;border-radius:2rem;padding:.4rem .8rem}.panel{max-width:46rem;padding:clamp(1rem,3vw,2rem);background:#f7f5ed;color:#17332d;border:1px solid #b8c9bf;border-radius:1rem}.panel form,.panel label{display:grid;gap:.6rem}.panel form{gap:1rem}.panel input:not([type=checkbox]),.panel select,.panel textarea{width:100%;box-sizing:border-box;font:inherit;padding:.75rem;border:1px solid #8ba59a;border-radius:.5rem;background:white;color:#17332d}.panel .confirm{display:flex;align-items:flex-start}.panel button{font:inherit;cursor:pointer}.panel button:disabled{opacity:.5;cursor:not-allowed}
+</style>
+<script>
+const form=document.querySelector<HTMLFormElement>("#notice-form");
+const cat=form?.querySelector<HTMLSelectElement>("[name=category]");
+const send=document.querySelector<HTMLButtonElement>("#notice-send");
+function update(){if(send)send.disabled=Number(cat?.value??9)>2}
+cat?.addEventListener("change",update);update();
+function draft(){
+if(!form||!form.reportValidity())return;
+const d=new FormData(form);const title=String(d.get("title")||"").trim();const desc=String(d.get("description")||"").trim();
+if(!title||!desc)return;
+return {title,body:[cat?.selectedOptions[0]?.textContent||"",String(d.get("place")||""),title,desc].join("\n")};
+}
+form?.addEventListener("submit",e=>{e.preventDefault();const x=draft();if(!x)return;const u=URL.createObjectURL(new Blob([x.body],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="pryorillia-notice.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);const s=document.querySelector("#notice-status");if(s)s.textContent=form?.dataset.saved||"";});
+send?.addEventListener("click",()=>{if(Number(cat?.value??9)>2)return;const x=draft();if(!x)return;const u=new URL("https://github.com/brilliants2004-oss/holosy-pryorillia/issues/new");u.searchParams.set("title","Оголошення: "+x.title);u.searchParams.set("body",x.body+"\n\nПублічна заявка для перевірки редакцією.");window.location.assign(u.href);});
+</script>

@@ -30,7 +30,10 @@ const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
         <p>{villages.length} · UA · EN · NL</p>
       </div>
     </section>
-    <OfficeCard lang={lang} />
+    <section class="section"><h2>{{uk:"Живе Приорілля",en:"Living Pryorillia",nl:"Levend Pryorillia"}[lang]}</h2><div class="cards">
+<a class="card" href={localePath(lang,"/community/")}><strong>{{uk:"Оголошення громади",en:"Community notices",nl:"Buurtberichten"}[lang]}</strong><p>{{uk:"Допомога та місцеві події.",en:"Mutual aid and local events.",nl:"Hulp en lokale activiteiten."}[lang]}</p></a>
+<a class="card" href={localePath(lang,"/poetry/")}><strong>{{uk:"Там, де залишилось дитинство",en:"Where childhood remains",nl:"Waar de jeugd is gebleven"}[lang]}</strong><p>{{uk:"Вірш про рідний край.",en:"A poem about our homeland.",nl:"Een gedicht over ons thuis."}[lang]}</p></a>
+</div></section><OfficeCard lang={lang} />
     <p class="note">{t(ui.factsNote)}</p>
     <section class="section">
       <h2>{t(ui.choose)}</h2>

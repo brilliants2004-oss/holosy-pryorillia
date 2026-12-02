@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/Base.astro";
+import type { Lang } from "../../data/types";
+import { localePath } from "../../lib/urls";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+const {lang}=Astro.props as {lang:Lang};
+const c={uk:{title:"Там, де залишилось дитинство",lead:"Могилів, Царичанка, Лозуватка, Дубове, Китайгород і рідна Оріль.",pending:"Відео ще не завантажено. Прочитайте вірш нижче.",caption:"Художнє відтворення краєвидів, не документальна зйомка.",share:"Поділитися у Facebook",sub:"Підписатися на канал"},en:{title:"Where childhood remains",lead:"A Ukrainian poem about our homeland on the Oril.",pending:"The video has not been uploaded yet. Read the poem below.",caption:"Artistic reconstructions, not documentary footage.",share:"Share on Facebook",sub:"Subscribe"},nl:{title:"Waar de jeugd is gebleven",lead:"Een Oekraïens gedicht over ons thuis aan de Oril.",pending:"De video is nog niet geüpload. Lees het gedicht hieronder.",caption:"Artistieke beelden, geen documentaire opnames.",share:"Delen op Facebook",sub:"Abonneren"}}[lang];
+const verses=[
+["Є на світі земля невеличка,","Де світанки цілують поля,","Де тече моя рідная річка,","Де дитинство зустріла земля."],
+["Там мій Могилів сонце стрічає,","Там лелеки над хатами йдуть,","Там матуся дітей виглядає,","Там дощі колискові несуть."],
+["Лозоватка в зеленому вбранні,","Царичанка в обіймах садів,","І Оріль у ранковім тумані,","Наче казка з далеких часів."],
+["Скільки б літ не минуло відтоді,","Скільки б світу пройти я не зміг,","Я впізнаю по запаху, подиху","Свій дитячий, батьківський поріг."],
+["Приорілля, моя Україно,","Краю предків, джерельна вода,","Ти у серці моїм, як святиня,","Ти любов моя вічно жива."],
+["Нехай роки летять журавлями,","Нехай сивина на чолі,","Я душею завжди буду з вами,","На моїй Приорільській землі."]];
+const hasVideo=existsSync(resolve(process.cwd(),"public/pryorillia.mp4"));
+const url=new URL(localePath(lang,"/poetry/"),Astro.site).href;
+---
+<Base lang={lang} title={c.title} description={c.lead} path="/poetry/">
+<div class="wrap poetry"><p class="kicker">ГОЛОСИ ПРИОРІЛЛЯ</p><h1>{c.title}</h1><p class="lede">{c.lead}</p>
+{hasVideo?<figure><video controls playsinline preload="metadata" src={import.meta.env.BASE_URL+"pryorillia.mp4"}></video><figcaption>{c.caption}</figcaption></figure>:<p class="note">{c.pending}</p>}
+<article lang="uk">{verses.map(v=><p>{v.map(line=><span>{line}</span>)}</p>)}</article>
+<p lang="uk"><strong>Де б ми не були, Приорілля завжди живе в нас.</strong></p><div class="actions"><a class="btn ghost" href={"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url)} target="_blank" rel="noopener noreferrer">{c.share}</a><a class="btn" href="https://www.youtube.com/@golosi.prioryllia?sub_confirmation=1">{c.sub}</a></div></div></Base>
+<style>
+.poetry{padding-bottom:2rem}.poetry article{max-width:40rem;margin:2rem 0;padding:clamp(1rem,4vw,2.4rem);background:#1b4a45;color:#fff8e8;border-radius:1rem;font-family:Literata,Georgia,serif;font-size:clamp(1rem,2.8vw,1.25rem);line-height:1.8}.poetry article span{display:block}.poetry article p span:last-child{color:#ffda89}.poetry figure{margin:1rem 0;max-width:42rem}.poetry video{width:100%;max-height:75vh;background:#142f2b;border-radius:.75rem}
+</style>
