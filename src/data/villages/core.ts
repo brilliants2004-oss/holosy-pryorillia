@@ -180,7 +180,6 @@ export const coreVillages: Village[] = [
     ),
     chips: [
       tx("Куток села Могилів", "A quarter of Mohyliv", "Een wijk van Mohyliv"),
-      tx("вул. Приорільська, 7", "Pryorilska St 7", "Pryorilska 7"),
     ],
     sections: [
       sec("place", "Зимівник і винарня", "The winter camp and the winery", "Het winterverblijf en de wijnmakerij", [
