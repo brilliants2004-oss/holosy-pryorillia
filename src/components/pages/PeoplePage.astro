@@ -9,6 +9,8 @@ import type { Lang, PersonCategory } from "../../data/types";
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
+const initials = (name: string) => name.split(/[\s-]+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+const hues: Record<string, string> = { culture: "red", science: "blue", heroes: "gold", community: "green", makers: "clay" };
 const cats: PersonCategory[] = ["culture", "science", "heroes", "community", "makers"];
 ---
 <Base lang={lang} title={t(ui.people)} description={t(ui.peopleLead)} path="/people/">
@@ -26,11 +28,14 @@ const cats: PersonCategory[] = ["culture", "science", "heroes", "community", "ma
         const place = villageBySlug(person.place);
         return (
           <article class="person" data-person data-cat={person.category}>
-            <p class="meta">{t(categoryLabel[person.category])}{person.years ? ` · ${person.years}` : ""}</p>
-            <h3>{t(person.name)}</h3>
-            <p>{t(person.role)}{place && <> · <a href={localePath(lang, `/villages/${place.slug}/`)}>{t(place.name)}</a></>}</p>
-            {person.bio && <p>{t(person.bio)}</p>}
-            <SourceLink id={person.source} lang={lang} />
+            <span class={`avatar av-${hues[person.category]}`} aria-hidden="true">{initials(t(person.name))}</span>
+            <div class="person-body">
+              <p class="tags"><span class={`tag tag-${hues[person.category]}`}>{t(categoryLabel[person.category])}</span>{person.years && <span class="tag tag-plain">{person.years}</span>}</p>
+              <h3>{t(person.name)}</h3>
+              <p>{t(person.role)}{place && <> · <a href={localePath(lang, `/villages/${place.slug}/`)}>{t(place.name)}</a></>}</p>
+              {person.bio && <p>{t(person.bio)}</p>}
+              <SourceLink id={person.source} lang={lang} />
+            </div>
           </article>
         );
       })}

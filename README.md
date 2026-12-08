@@ -63,3 +63,10 @@ The HTML does not have to change, except the canonical site URL.
 ## Add a village video later
 
 On a village in `src/data/villages/`, append an item to `videos` with a public URL. Do not invent a playlist link. An empty list shows a note that the playlist will appear here, plus the channel link.
+
+## Visual redesign (branch `redesign-2026-12`)
+
+- Fonts (self-hosted via Fontsource, full Cyrillic): Playfair Display (headings), Marck Script (handwritten accents), Source Sans 3 (text).
+- Photos live in `public/img/` and are listed with author and licence in `src/data/covers.ts`; they also appear on the Sources page (`/sources/#photos`). All are from Wikimedia Commons (CC0, CC BY-SA 3.0 or 4.0), resized and cropped.
+- Village covers come from the community of each village (`covers` in `src/data/covers.ts`); topic tags come from the sections of each village page (`src/lib/tags.ts`).
+- The language switcher (UA / EN / NL) sits in the header and the footer of every page.

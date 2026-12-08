@@ -1,12 +1,10 @@
 ---
-import "@fontsource/literata/latin-400.css";
-import "@fontsource/literata/latin-ext-400.css";
-import "@fontsource/literata/cyrillic-400.css";
-import "@fontsource/literata/cyrillic-ext-400.css";
-import "@fontsource/literata/latin-600.css";
-import "@fontsource/literata/latin-ext-600.css";
-import "@fontsource/literata/cyrillic-600.css";
-import "@fontsource/literata/cyrillic-ext-600.css";
+import "@fontsource/playfair-display/latin-600.css";
+import "@fontsource/playfair-display/cyrillic-600.css";
+import "@fontsource/playfair-display/latin-700.css";
+import "@fontsource/playfair-display/cyrillic-700.css";
+import "@fontsource/marck-script/latin-400.css";
+import "@fontsource/marck-script/cyrillic-400.css";
 import "@fontsource/source-sans-3/latin-400.css";
 import "@fontsource/source-sans-3/latin-ext-400.css";
 import "@fontsource/source-sans-3/cyrillic-400.css";
@@ -56,7 +54,7 @@ const site = Astro.site?.href ?? "https://golosi-prioryllia.pages.dev/";
     <main id="content">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer lang={lang} path={path} />
     <script define:vars={{base:import.meta.env.BASE_URL}}>
       if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register(base+"sw.js",{scope:base}).catch(()=>{}));
     </script>

@@ -5,6 +5,8 @@ import SourceLink from "../SourceLink.astro";
 import { groupLabel, kindLabel, pick, ui } from "../../i18n/ui";
 import { localePath } from "../../lib/urls";
 import { villageBySlug, villagesInGroup } from "../../data/villages";
+import { covers, img } from "../../data/covers";
+import { topicTags } from "../../lib/tags";
 import { tx, type Lang } from "../../data/types";
 
 interface Props { lang: Lang; slug: string; }
@@ -14,17 +16,30 @@ if (!village) throw new Error(`Unknown village ${slug}`);
 const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
 const siblings = villagesInGroup(village.group);
 const path = `/villages/${village.slug}/`;
+const cover = covers[village.group];
+const topics = topicTags(village);
 ---
 <Base lang={lang} title={t(village.name)} description={t(village.lead)} path={path}>
+  <header class="village-cover" style={`--tone:${cover.tone}`}>
+    <img src={img(cover, "l")} alt={t(cover.alt)} fetchpriority="high" decoding="async" width="1600" height="900" style={cover.position ? `object-position:${cover.position}` : undefined} />
+    <div class="hero-shade"></div>
+    <div class="wrap village-cover-inner">
+      <p class="crumbs light">
+        <a href={localePath(lang, "/")}>{t(ui.home)}</a>
+        · <a href={localePath(lang, "/villages/")}>{t(ui.villages)}</a>
+        · {t(groupLabel[village.group])}
+      </p>
+      <p class="kicker script">{t(kindLabel[village.kind])} · {t(groupLabel[village.group])}</p>
+      <h1>{t(village.name)}</h1>
+      <div class="tags on-dark">
+        <span class="tag tag-kind">{t(kindLabel[village.kind])}</span>
+        {topics.map((x) => <span class={`tag tag-${x.hue}`}>{t(x.label)}</span>)}
+      </div>
+    </div>
+    <p class="photo-credit">{t(tx("Фото","Photo","Foto"))}: {cover.author}, <a href={cover.page}>Wikimedia Commons</a>, {cover.license}</p>
+  </header>
   <div class="wrap">
-    <p class="crumbs">
-      <a href={localePath(lang, "/")}>{t(ui.home)}</a>
-      · <a href={localePath(lang, "/villages/")}>{t(ui.villages)}</a>
-      · {t(groupLabel[village.group])}
-    </p>
-    <p class="kicker">{t(kindLabel[village.kind])} · {t(groupLabel[village.group])}</p>
-    <h1>{t(village.name)}</h1>
-    <p class="lede">{t(village.lead)}</p>
+    <p class="lede village-lede">{t(village.lead)}</p>
     {village.kind === "quarter" && <p class="note">{t(ui.quarterNote)}</p>}
     <div class="chips">
       {village.chips.map((chip) => <span>{t(chip)}</span>)}

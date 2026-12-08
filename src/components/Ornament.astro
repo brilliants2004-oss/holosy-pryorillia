@@ -1,0 +1,24 @@
+---
+// Petrykivka-inspired divider: a flower with dotted petals and curling leaves. Decorative only.
+interface Props { class?: string }
+const { class: cls = "" } = Astro.props;
+---
+<svg class={`ornament ${cls}`} viewBox="0 0 360 44" aria-hidden="true" focusable="false">
+  <g fill="none" stroke-linecap="round">
+    <path d="M10 22h118M232 22h118" stroke="#c4a574" stroke-width="1.2"></path>
+    <path d="M128 22c10-14 22-12 26-2M232 22c-10-14-22-12-26-2" stroke="#2f6f64" stroke-width="2"></path>
+    <path d="M130 22c12 12 24 10 28 0M230 22c-12 12-24 10-28 0" stroke="#5d7d3a" stroke-width="2"></path>
+  </g>
+  <g transform="translate(180 22)">
+    <g fill="#b8402f">
+      <ellipse rx="6" ry="12" cy="-10"></ellipse>
+      <ellipse rx="6" ry="12" cy="-10" transform="rotate(72)"></ellipse>
+      <ellipse rx="6" ry="12" cy="-10" transform="rotate(144)"></ellipse>
+      <ellipse rx="6" ry="12" cy="-10" transform="rotate(216)"></ellipse>
+      <ellipse rx="6" ry="12" cy="-10" transform="rotate(288)"></ellipse>
+    </g>
+    <circle r="6" fill="#f3d48a"></circle>
+    <circle r="2.4" fill="#8c4a32"></circle>
+  </g>
+  <g fill="#f3d48a"><circle cx="146" cy="12" r="2"></circle><circle cx="214" cy="12" r="2"></circle><circle cx="160" cy="34" r="1.6"></circle><circle cx="200" cy="34" r="1.6"></circle></g>
+</svg>

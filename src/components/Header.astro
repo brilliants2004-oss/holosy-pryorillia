@@ -55,10 +55,11 @@ const items = [
         </div>
       </details>
     </nav>
-    <div class="langs" aria-label={t(ui.langLabel)}>
-      {(["uk", "en", "nl"] as Lang[]).map((code) => (
-        <a href={localePath(code, path)} hreflang={code} aria-current={code === lang ? "true" : undefined}>
-          {code === "uk" ? "UA" : code.toUpperCase()}
+    <div class="langs" role="group" aria-label={t(ui.langLabel)}>
+      <svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
+      {([["uk","UA","Українська"],["en","EN","English"],["nl","NL","Nederlands"]] as [Lang,string,string][]).map(([code, short, full]) => (
+        <a href={localePath(code, path)} hreflang={code} lang={code} title={full} aria-label={full} aria-current={code === lang ? "true" : undefined}>
+          <span class="l-short">{short}</span><span class="l-full">{full}</span>
         </a>
       ))}
     </div>

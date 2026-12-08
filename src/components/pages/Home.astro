@@ -4,29 +4,52 @@ import VillageBoard from "../VillageBoard.astro";
 import { pick, ui } from "../../i18n/ui";
 import { localePath } from "../../lib/urls";
 import { villages } from "../../data/villages";
+import { heroPhoto, covers, img } from "../../data/covers";
+import { groupLabel, groupOrder } from "../../i18n/ui";
+import Ornament from "../Ornament.astro";
 import type { Lang } from "../../data/types";
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
 ---
 <Base lang={lang} title={t(ui.siteName)} description={t(ui.hero)} path="/">
-  <div class="wrap">
-    <section class="hero">
-      <div>
-        <p class="kicker">Дніпропетровщина · Полтавщина</p>
-        <h1>{t(ui.siteName)}</h1>
-        <p class="lede">{t(ui.hero)}</p>
-        <div class="actions">
-          <a class="btn" href={localePath(lang, "/villages/")}>{t(ui.choose)}</a>
-          <a class="btn ghost" href="https://www.youtube.com/@golosi.prioryllia">{t(ui.watchChannel)}</a>
-        </div>
+  <section class="hero-cover" style={`--tone:${heroPhoto.tone}`}>
+    <img class="hero-img" src={img(heroPhoto, "l")} alt={t(heroPhoto.alt)} fetchpriority="high" decoding="async" width="1600" height="898" />
+    <div class="hero-shade"></div>
+    <div class="wrap hero-inner">
+      <p class="kicker script">Дніпропетровщина · Полтавщина</p>
+      <h1>{t(ui.siteName)}</h1>
+      <p class="lede">{t(ui.hero)}</p>
+      <div class="actions">
+        <a class="btn gold" href={localePath(lang, "/villages/")}>{t(ui.choose)}</a>
+        <a class="btn ghost light" href="https://www.youtube.com/@golosi.prioryllia">{t(ui.watchChannel)}</a>
       </div>
-      <div class="river-card">
-        <svg viewBox="0 0 320 120" aria-hidden="true">
-          <path d="M0 78c28-22 46-22 74 0s48 22 76 0 48-22 74 0 46 22 76 0" fill="none" stroke="#f4efe6" stroke-width="2"></path>
-          <path d="M0 96c28-16 46-16 74 0s48 16 76 0 48-16 74 0 46 16 76 0" fill="none" stroke="#c4a574" stroke-width="1.4"></path>
-        </svg>
-        <p>{villages.length} · UA · EN · NL</p>
+      <ul class="hero-stats">
+        <li><strong>{villages.length}</strong> <span>{{uk:"сіл і міст",en:"villages and towns",nl:"dorpen en steden"}[lang]}</span></li>
+        <li><strong>3</strong> <span>{{uk:"мови",en:"languages",nl:"talen"}[lang]}</span></li>
+        <li><strong>UA · EN · NL</strong></li>
+      </ul>
+    </div>
+    <p class="photo-credit">{{uk:"Фото",en:"Photo",nl:"Foto"}[lang]}: {heroPhoto.author}, <a href={heroPhoto.page}>Wikimedia Commons</a>, {heroPhoto.license}</p>
+  </section>
+  <div class="wrap">
+    <section class="topics" aria-label={{uk:"Теми",en:"Topics",nl:"Onderwerpen"}[lang]}>
+      <a class="topic t-clay" href={localePath(lang, "/villages/")}><b>{{uk:"Села",en:"Villages",nl:"Dorpen"}[lang]}</b><span>{{uk:"історія й природа",en:"history and nature",nl:"geschiedenis en natuur"}[lang]}</span></a>
+      <a class="topic t-blue" href={localePath(lang, "/people/")}><b>{t(ui.people)}</b><span>{{uk:"земляки",en:"fellow countrymen",nl:"landgenoten"}[lang]}</span></a>
+      <a class="topic t-red" href={localePath(lang, "/traditions/")}><b>{t(ui.traditions)}</b><span>{{uk:"звичаї й розпис",en:"customs and painting",nl:"gebruiken en schilderkunst"}[lang]}</span></a>
+      <a class="topic t-gold" href={localePath(lang, "/directory/")}><b>{{uk:"Довідник",en:"Directory",nl:"Gids"}[lang]}</b><span>{{uk:"місця й контакти",en:"places and contacts",nl:"plaatsen en contacten"}[lang]}</span></a>
+      <a class="topic t-green" href={localePath(lang, "/videos/")}><b>{{uk:"Відеотека",en:"Videos",nl:"Video’s"}[lang]}</b><span>{{uk:"фільми про край",en:"films about the region",nl:"films over de streek"}[lang]}</span></a>
+    </section>
+    <Ornament class="divider" />
+    <section class="section">
+      <h2>{{uk:"Громади та місця",en:"Communities and places",nl:"Gemeenten en plaatsen"}[lang]}</h2>
+      <div class="group-tiles">
+        {groupOrder.map((g) => (
+          <a class="group-tile" style={`--tone:${covers[g].tone}`} href={localePath(lang, "/villages/") + "#g-" + g}>
+            <img src={img(covers[g], "s")} alt={t(covers[g].alt)} loading="lazy" decoding="async" width="640" height="360" />
+            <span><b>{t(groupLabel[g])}</b><small>{villages.filter((v) => v.group === g).length} {{uk:"місць",en:"places",nl:"plaatsen"}[lang]}</small></span>
+          </a>
+        ))}
       </div>
     </section>
     <section class="section"><h2>{{uk:"Живе Приорілля",en:"Living Pryorillia",nl:"Levend Pryorillia"}[lang]}</h2><div class="cards">
@@ -37,6 +60,7 @@ const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
 <a class="card" href={localePath(lang,"/poetry/")}><strong>{{uk:"Там, де залишилось дитинство",en:"Where childhood remains",nl:"Waar de jeugd is gebleven"}[lang]}</strong><p>{{uk:"Вірш про рідний край.",en:"A poem about our homeland.",nl:"Een gedicht over ons thuis."}[lang]}</p></a>
 </div></section>
     <p class="note">{t(ui.factsNote)}</p>
+    <Ornament class="divider" />
     <section class="section">
       <h2>{t(ui.choose)}</h2>
       <p>{t(ui.chooseLead)}</p>

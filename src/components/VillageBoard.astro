@@ -2,6 +2,8 @@
 import { groupLabel, groupOrder, kindLabel, pick, ui } from "../i18n/ui";
 import { localePath } from "../lib/urls";
 import { villages } from "../data/villages";
+import { covers, img } from "../data/covers";
+import { topicTags } from "../lib/tags";
 import type { Lang } from "../data/types";
 
 interface Props { lang: Lang; }
@@ -20,20 +22,24 @@ const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
 </div>
 <p id="village-empty" hidden>{t(ui.noVillage)}</p>
 {groupOrder.map((group) => (
-  <section class="group" data-group-block={group}>
+  <section class="group" id={`g-${group}`} data-group-block={group}>
     <h3>{t(groupLabel[group])}</h3>
     <div class="cards">
       {villages.filter((v) => v.group === group).map((v) => (
         <a
-          class="card"
+          class="card has-photo"
           href={localePath(lang, `/villages/${v.slug}/`)}
           data-card
           data-group={group}
+          style={`--tone:${covers[v.group].tone}`}
           data-search={`${v.name.uk} ${v.name.en} ${v.name.nl} ${v.lead.uk} ${v.lead.en} ${v.lead.nl}`.toLowerCase()}
         >
-          <span class="kind">{t(kindLabel[v.kind])}</span>
-          <strong>{t(v.name)}</strong>
-          <p>{t(v.lead)}</p>
+          <span class="thumb"><img src={img(covers[v.group], "s")} alt="" loading="lazy" decoding="async" width="640" height="360" style={covers[v.group].position ? `object-position:${covers[v.group].position}` : undefined} /></span>
+          <span class="card-body">
+            <span class="tags"><span class="tag tag-kind">{t(kindLabel[v.kind])}</span>{topicTags(v).slice(0, 2).map((x) => <span class={`tag tag-${x.hue}`}>{t(x.label)}</span>)}</span>
+            <strong>{t(v.name)}</strong>
+            <p>{t(v.lead)}</p>
+          </span>
         </a>
       ))}
     </div>

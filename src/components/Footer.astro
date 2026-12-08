@@ -1,7 +1,30 @@
 ---
-import { pick, ui, } from "../i18n/ui";
+import { pick, ui } from "../i18n/ui";
 import { localePath } from "../lib/urls";
+import Ornament from "./Ornament.astro";
 import type { Lang } from "../data/types";
-const {lang}=Astro.props as {lang:Lang};
+const {lang,path="/"}=Astro.props as {lang:Lang;path?:string};
+const link=(p:string,l:Record<Lang,string>)=>({href:localePath(lang,p),label:l[lang]});
+const links=[
+  link("/villages/",{uk:"Села",en:"Villages",nl:"Dorpen"}),
+  link("/people/",{uk:"Люди",en:"People",nl:"Mensen"}),
+  link("/videos/",{uk:"Відеотека",en:"Videos",nl:"Video’s"}),
+  link("/community/",{uk:"Оголошення",en:"Notices",nl:"Berichten"}),
+  link("/sources/",{uk:"Джерела і фото",en:"Sources and photo credits",nl:"Bronnen en fotocredits"}),
+];
 ---
-<footer class="site-footer"><div class="wrap"><p><strong>{pick(ui.siteName,lang)}</strong></p><p>{{uk:"Де б ми не були, Приорілля завжди живе в нас.",en:"Wherever we are, Pryorillia lives in us.",nl:"Waar we ook zijn, Pryorillia leeft in ons."}[lang]}</p><p><a href={localePath(lang,"/videos/")}>{{uk:"Відеотека",en:"Videos",nl:"Video’s"}[lang]}</a> · <a href={localePath(lang,"/community/")}>{{uk:"Оголошення",en:"Notices",nl:"Berichten"}[lang]}</a> · <a href="https://www.youtube.com/@golosi.prioryllia?sub_confirmation=1">{pick(ui.watchChannel,lang)}</a></p><p>{pick(ui.factsNote,lang)}</p></div></footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <Ornament class="footer-orn" />
+    <p class="footer-title"><strong>{pick(ui.siteName,lang)}</strong></p>
+    <p class="footer-motto">{{uk:"Де б ми не були, Приорілля завжди живе в нас.",en:"Wherever we are, Pryorillia lives in us.",nl:"Waar we ook zijn, Pryorillia leeft in ons."}[lang]}</p>
+    <p class="footer-links">
+      {links.map((l)=><a href={l.href}>{l.label}</a>)}
+      <a href="https://www.youtube.com/@golosi.prioryllia?sub_confirmation=1">{pick(ui.watchChannel,lang)}</a>
+    </p>
+    <p class="footer-langs">
+      {([["uk","Українська"],["en","English"],["nl","Nederlands"]] as [Lang,string][]).map(([c,n]) => <a href={localePath(c, path)} hreflang={c} lang={c} aria-current={c===lang?"true":undefined}>{n}</a>)}
+    </p>
+    <p class="footer-note">{pick(ui.factsNote,lang)}</p>
+  </div>
+</footer>

@@ -2,7 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import { pick, ui } from "../../i18n/ui";
 import { SOURCES } from "../../data/sources";
-import type { Lang } from "../../data/types";
+import { allPhotos } from "../../data/covers";
+import { tx, type Lang } from "../../data/types";
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
@@ -17,5 +18,12 @@ const list = Object.values(SOURCES).filter(s=>!/(?:openstreetmap|nominatim|googl
         <li><a href={source.href}>{source.title}</a></li>
       ))}
     </ol>
+    <h2 id="photos">{t(tx("Фото та ліцензії","Photo credits and licences","Fotocredits en licenties"))}</h2>
+    <p>{t(tx("Усі зображення — з Wikimedia Commons з вільними ліцензіями. Фото зменшено й кадровано.","All images come from Wikimedia Commons under free licences. Photos were resized and cropped.","Alle afbeeldingen komen van Wikimedia Commons onder vrije licenties. Foto’s zijn verkleind en bijgesneden."))}</p>
+    <ul class="credits">
+      {allPhotos.map((ph) => (
+        <li><a href={ph.page}>{ph.title}</a> — {ph.author}, <a href={ph.licenseUrl}>{ph.license}</a></li>
+      ))}
+    </ul>
   </div>
 </Base>
