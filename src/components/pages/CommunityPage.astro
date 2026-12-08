@@ -12,8 +12,7 @@ const places=["Могилів","Царичанка","Лозуватка","Дуб
 const url=new URL(localePath(lang,"/community/"),Astro.site).href;
 ---
 <Base lang={lang} title={c.title} description={c.lead} path="/community/">
-<div class="wrap"><p class="kicker">Голоси Приорілля</p><h1>{c.title}</h1><p class="lede">{c.lead}</p>
-<div class="tags">{c.categories.map(x=><span>{x}</span>)}</div><p class="note">{c.empty}</p>
+<div class="wrap"><div class="tags">{c.categories.map(x=><span>{x}</span>)}</div><p class="note">{c.empty}</p>
 <section class="panel"><h2>{c.prepare}</h2><p>{c.note}</p>
 <form id="notice-form" data-saved={c.saved}>
 <label>{c.cat}<select name="category">{c.categories.map((x,i)=><option value={i}>{x}</option>)}</select></label>

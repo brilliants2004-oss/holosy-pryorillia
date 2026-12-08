@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+import Gallery from "../Gallery.astro";
+import { galleryLabels as gl } from "../../data/covers";
+import { naturePhotos } from "../../data/photos";
+import { pick } from "../../i18n/ui";
+import type { Lang } from "../../data/types";
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = (v: Parameters<typeof pick>[0]) => pick(v, lang);
+---
+<Base lang={lang} title={t(gl.title)} description={t(gl.lead)} path="/nature/">
+  <div class="wrap">
+    <Gallery photos={naturePhotos} lang={lang} variant="grid" filters id="nature-gallery" />
+    <p class="meta gallery-note">{t(gl.note)}</p>
+  </div>
+</Base>

@@ -11,8 +11,6 @@ const list = Object.values(SOURCES).filter(s=>!/(?:openstreetmap|nominatim|googl
 ---
 <Base lang={lang} title={t(ui.sources)} description={t(ui.factsNote)} path="/sources/">
   <div class="wrap">
-    <h1>{t(ui.sources)}</h1>
-    <p class="lede">{t(ui.factsNote)}</p>
     <ol class="sources">
       {list.map((source) => (
         <li><a href={source.href}>{source.title}</a></li>

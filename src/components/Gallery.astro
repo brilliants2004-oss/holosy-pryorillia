@@ -1,0 +1,45 @@
+---
+import Pic from "./Pic.astro";
+import { photoSrc, type Photo } from "../data/photos";
+import { galleryLabels as gl } from "../data/covers";
+import { pick } from "../i18n/ui";
+import type { Lang } from "../data/types";
+interface Props {
+  photos: Photo[];
+  lang: Lang;
+  variant?: "strip" | "grid";
+  filters?: boolean;
+  id?: string;
+}
+const { photos, lang, variant = "strip", filters = false, id = "gallery" } = Astro.props;
+const t = (v: Parameters<typeof pick>[0]) => pick(v, lang);
+const cats = (["landscape", "wild", "farm"] as const).filter((c) => photos.some((p) => p.cat === c));
+---
+<div class={`gallery gallery-${variant}`} data-gallery id={id}>
+  {filters && (
+    <div class="filters gallery-filters" role="group" aria-label={t(gl.title)}>
+      <button type="button" data-gcat="all" aria-pressed="true">{t(gl.all)}</button>
+      {cats.map((c) => <button type="button" data-gcat={c} aria-pressed="false">{t(gl[c])}</button>)}
+    </div>
+  )}
+  <ul class="g-list">
+    {photos.map((p, i) => (
+      <li class="g-li" data-cat={p.cat}>
+        <button
+          type="button"
+          class="g-item"
+          data-full={photoSrc(p, 1600)}
+          data-alt={t(p.alt)}
+          data-author={p.author}
+          data-license={p.license}
+          data-license-url={p.licenseUrl}
+          data-page={p.page}
+          aria-label={t(p.alt)}
+        >
+          <Pic photo={p} lang={lang} decorative sizes={variant === "strip" ? "(max-width: 700px) 78vw, 340px" : "(max-width: 700px) 50vw, 340px"} />
+          <span class="g-cap">{t(p.alt)}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+</div>

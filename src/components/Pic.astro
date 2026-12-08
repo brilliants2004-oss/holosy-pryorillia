@@ -1,0 +1,29 @@
+---
+import { photoSrc, photoSrcset, type Photo } from "../data/photos";
+import { pick } from "../i18n/ui";
+import type { Lang } from "../data/types";
+interface Props {
+  photo: Photo;
+  lang: Lang;
+  sizes?: string;
+  eager?: boolean;
+  decorative?: boolean;
+  class?: string;
+  pos?: string;
+}
+const { photo, lang, sizes = "100vw", eager = false, decorative = false, class: cls, pos } = Astro.props;
+const h = Math.round((photo.h / photo.w) * 960);
+---
+<img
+  class={cls}
+  src={photoSrc(photo, 960)}
+  srcset={photoSrcset(photo)}
+  sizes={sizes}
+  alt={decorative ? "" : pick(photo.alt, lang)}
+  width="960"
+  height={h}
+  loading={eager ? "eager" : "lazy"}
+  fetchpriority={eager ? "high" : undefined}
+  decoding="async"
+  style={pos ? `object-position:${pos}` : undefined}
+/>

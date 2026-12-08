@@ -15,8 +15,6 @@ const cats: PersonCategory[] = ["culture", "science", "heroes", "community", "ma
 ---
 <Base lang={lang} title={t(ui.people)} description={t(ui.peopleLead)} path="/people/">
   <div class="wrap">
-    <h1>{t(ui.people)}</h1>
-    <p class="lede">{t(ui.peopleLead)}</p>
     <div class="filters">
       <button type="button" data-cat="all" aria-pressed="true">{t(ui.all)}</button>
       {cats.map((cat) => (

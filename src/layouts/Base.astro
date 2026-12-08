@@ -16,6 +16,8 @@ import "@fontsource/source-sans-3/cyrillic-ext-600.css";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import PageHero from "../components/PageHero.astro";
+import { galleryLabels } from "../data/covers";
 import { pick, ui } from "../i18n/ui";
 import { LANGS, localePath } from "../lib/urls";
 import type { Lang } from "../data/types";
@@ -28,6 +30,7 @@ interface Props {
 }
 const { lang, title, description, path } = Astro.props;
 const fullTitle = `${title} · ${pick(ui.siteName, lang)}`;
+const autoHero = path === "/villages/" || (path !== "/" && !path.startsWith("/villages/"));
 const site = Astro.site?.href ?? "https://golosi-prioryllia.pages.dev/";
 ---
 <!doctype html>
@@ -52,9 +55,51 @@ const site = Astro.site?.href ?? "https://golosi-prioryllia.pages.dev/";
     <a class="skip" href="#content">{pick(ui.choose, lang)}</a>
     <Header lang={lang} path={path} />
     <main id="content">
+      {autoHero && <PageHero lang={lang} title={title} lead={description} path={path} />}
       <slot />
     </main>
+    <dialog id="lightbox" class="lightbox" aria-label={pick(galleryLabels.photo, lang)}>
+      <button type="button" class="lb-close" data-lb-close aria-label={pick(galleryLabels.close, lang)}>×</button>
+      <figure>
+        <img id="lb-img" alt="" />
+        <figcaption><strong id="lb-alt"></strong><span id="lb-credit"></span></figcaption>
+      </figure>
+    </dialog>
     <Footer lang={lang} path={path} />
+    <script>
+      const dlg = document.getElementById("lightbox") as HTMLDialogElement | null;
+      document.addEventListener("click", (e) => {
+        const target = e.target as HTMLElement;
+        const item = target.closest<HTMLElement>(".g-item");
+        if (item && dlg) {
+          const img = dlg.querySelector<HTMLImageElement>("#lb-img")!;
+          img.src = item.dataset.full || "";
+          img.alt = item.dataset.alt || "";
+          dlg.querySelector("#lb-alt")!.textContent = item.dataset.alt || "";
+          const credit = dlg.querySelector("#lb-credit")!;
+          credit.textContent = "";
+          const a = document.createElement("a");
+          a.href = item.dataset.page || "#"; a.textContent = (item.dataset.author || "") ;
+          a.rel = "noopener noreferrer"; a.target = "_blank";
+          const l = document.createElement("a");
+          l.href = item.dataset.licenseUrl || "#"; l.textContent = item.dataset.license || "";
+          l.rel = "noopener noreferrer"; l.target = "_blank";
+          credit.append(a, " · ", l, " · Wikimedia Commons");
+          dlg.showModal();
+          return;
+        }
+        if (dlg && (target === dlg || target.closest("[data-lb-close]"))) dlg.close();
+        const btn = target.closest<HTMLButtonElement>("[data-gcat]");
+        if (btn) {
+          const root = btn.closest<HTMLElement>("[data-gallery]")!;
+          const cat = btn.dataset.gcat;
+          root.querySelectorAll("[data-gcat]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          root.querySelectorAll<HTMLElement>(".g-li").forEach((li) => { li.hidden = cat !== "all" && li.dataset.cat !== cat; });
+          const list = root.querySelector<HTMLElement>(".g-list");
+          if (list) list.scrollTo({ left: 0 });
+        }
+      });
+    </script>
     <script define:vars={{base:import.meta.env.BASE_URL}}>
       if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register(base+"sw.js",{scope:base}).catch(()=>{}));
     </script>

@@ -1,0 +1,19 @@
+---
+import Pic from "./Pic.astro";
+import { photo } from "../data/photos";
+import { pageCover } from "../data/covers";
+import type { Lang } from "../data/types";
+interface Props { lang: Lang; title: string; lead?: string; path: string; }
+const { lang, title, lead, path } = Astro.props;
+const p = photo(pageCover[path] ?? "oril-reeds");
+const showLead = lead && lead.trim() !== title.trim();
+---
+<header class="page-hero">
+  <Pic photo={p} lang={lang} eager decorative class="page-hero-img" sizes="100vw" />
+  <div class="hero-shade"></div>
+  <div class="wrap page-hero-inner">
+    <p class="kicker script">Голоси Приорілля</p>
+    <h1>{title}</h1>
+    {showLead && <p class="lede">{lead}</p>}
+  </div>
+</header>

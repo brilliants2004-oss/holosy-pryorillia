@@ -5,7 +5,9 @@ import SourceLink from "../SourceLink.astro";
 import { groupLabel, kindLabel, pick, ui } from "../../i18n/ui";
 import { localePath } from "../../lib/urls";
 import { villageBySlug, villagesInGroup } from "../../data/villages";
-import { covers, img } from "../../data/covers";
+import { villageCover, villageGallery, groupTone, galleryLabels as gl } from "../../data/covers";
+import Pic from "../Pic.astro";
+import Gallery from "../Gallery.astro";
 import { topicTags } from "../../lib/tags";
 import { tx, type Lang } from "../../data/types";
 
@@ -16,12 +18,13 @@ if (!village) throw new Error(`Unknown village ${slug}`);
 const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
 const siblings = villagesInGroup(village.group);
 const path = `/villages/${village.slug}/`;
-const cover = covers[village.group];
+const cover = villageCover(village.slug);
+const gallery = villageGallery(village.slug);
 const topics = topicTags(village);
 ---
 <Base lang={lang} title={t(village.name)} description={t(village.lead)} path={path}>
-  <header class="village-cover" style={`--tone:${cover.tone}`}>
-    <img src={img(cover, "l")} alt={t(cover.alt)} fetchpriority="high" decoding="async" width="1600" height="900" style={cover.position ? `object-position:${cover.position}` : undefined} />
+  <header class="village-cover" style={`--tone:${groupTone[village.group]}`}>
+    <Pic photo={cover} lang={lang} eager class="village-img" sizes="100vw" />
     <div class="hero-shade"></div>
     <div class="wrap village-cover-inner">
       <p class="crumbs light">
@@ -36,7 +39,7 @@ const topics = topicTags(village);
         {topics.map((x) => <span class={`tag tag-${x.hue}`}>{t(x.label)}</span>)}
       </div>
     </div>
-    <p class="photo-credit">{t(tx("Фото","Photo","Foto"))}: {cover.author}, <a href={cover.page}>Wikimedia Commons</a>, {cover.license}</p>
+    <p class="photo-credit">{t(gl.photo)}: {cover.author}, <a href={cover.page}>Wikimedia Commons</a>, {cover.license}</p>
   </header>
   <div class="wrap">
     <p class="lede village-lede">{t(village.lead)}</p>
@@ -75,6 +78,11 @@ const topics = topicTags(village);
         </section>
       ))}
       
+      <section id="photos" class="village-gallery">
+        <h2>{t(gl.title)}</h2>
+        <Gallery photos={gallery} lang={lang} variant="strip" id="village-gallery" />
+        <p class="meta gallery-note">{t(gl.note)}</p>
+      </section>
       <section id="video">
 <h2>{t(ui.video)}</h2>
 {archiveVideos.filter(v=>v.villages.includes(village.slug)).map(v=><p><a href={v.href} target="_blank" rel="noopener noreferrer">{v.title} · {v.year}</a></p>)}

@@ -17,8 +17,7 @@ const hasVideo=existsSync(resolve(process.cwd(),"public/pryorillia.mp4"));
 const url=new URL(localePath(lang,"/poetry/"),Astro.site).href;
 ---
 <Base lang={lang} title={c.title} description={c.lead} path="/poetry/">
-<div class="wrap poetry"><p class="kicker">ГОЛОСИ ПРИОРІЛЛЯ</p><h1>{c.title}</h1><p class="lede">{c.lead}</p>
-{hasVideo?<figure><video controls playsinline preload="metadata" src={import.meta.env.BASE_URL+"pryorillia.mp4"}></video><figcaption>{c.caption}</figcaption></figure>:<p class="note">{c.pending}</p>}
+<div class="wrap poetry">{hasVideo?<figure><video controls playsinline preload="metadata" src={import.meta.env.BASE_URL+"pryorillia.mp4"}></video><figcaption>{c.caption}</figcaption></figure>:<p class="note">{c.pending}</p>}
 <article lang="uk">{verses.map(v=><p>{v.map(line=><span>{line}</span>)}</p>)}</article>
 <p lang="uk"><strong>Де б ми не були, Приорілля завжди живе в нас.</strong></p><div class="actions"><a class="btn ghost" href={"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url)} target="_blank" rel="noopener noreferrer">{c.share}</a><a class="btn" href="https://www.youtube.com/@golosi.prioryllia?sub_confirmation=1">{c.sub}</a></div></div></Base>
 <style>

@@ -12,8 +12,6 @@ const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
 ---
 <Base lang={lang} title={t(ui.traditions)} description={t(ui.traditionsLead)} path="/traditions/">
   <div class="wrap">
-    <h1>{t(ui.traditions)}</h1>
-    <p class="lede">{t(ui.traditionsLead)}</p>
     <div class="traditions">
       {traditions.map((item) => {
         const place = villageBySlug(item.place);

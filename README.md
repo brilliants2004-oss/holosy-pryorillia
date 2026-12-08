@@ -67,6 +67,6 @@ On a village in `src/data/villages/`, append an item to `videos` with a public U
 ## Visual redesign (branch `redesign-2026-12`)
 
 - Fonts (self-hosted via Fontsource, full Cyrillic): Playfair Display (headings), Marck Script (handwritten accents), Source Sans 3 (text).
-- Photos live in `public/img/` and are listed with author and licence in `src/data/covers.ts`; they also appear on the Sources page (`/sources/#photos`). All are from Wikimedia Commons (CC0, CC BY-SA 3.0 or 4.0), resized and cropped.
+- Photos (37, mostly nature and animals) live in `public/img/p/` as WebP in 480/960/1600 px widths and are listed with author and licence in `src/data/photos.json`; they also appear on the Sources page (`/sources/#photos`). All are from Wikimedia Commons (CC0, CC BY, CC BY-SA or public domain). Covers per village and galleries are chosen in `src/data/covers.ts`.
 - Village covers come from the community of each village (`covers` in `src/data/covers.ts`); topic tags come from the sections of each village page (`src/lib/tags.ts`).
 - The language switcher (UA / EN / NL) sits in the header and the footer of every page.

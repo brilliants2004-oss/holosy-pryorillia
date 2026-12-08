@@ -1,0 +1,9 @@
+---
+import NaturePage from "../../components/pages/NaturePage.astro";
+import type { Lang } from "../../data/types";
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "nl" } }];
+}
+const { lang } = Astro.params;
+---
+<NaturePage lang={lang as Lang} />

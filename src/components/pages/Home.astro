@@ -4,7 +4,10 @@ import VillageBoard from "../VillageBoard.astro";
 import { pick, ui } from "../../i18n/ui";
 import { localePath } from "../../lib/urls";
 import { villages } from "../../data/villages";
-import { heroPhoto, covers, img } from "../../data/covers";
+import { heroPhoto, groupCover, groupTone, galleryLabels as gl } from "../../data/covers";
+import { naturePhotos } from "../../data/photos";
+import Pic from "../Pic.astro";
+import Gallery from "../Gallery.astro";
 import { groupLabel, groupOrder } from "../../i18n/ui";
 import Ornament from "../Ornament.astro";
 import type { Lang } from "../../data/types";
@@ -13,8 +16,8 @@ const { lang } = Astro.props;
 const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
 ---
 <Base lang={lang} title={t(ui.siteName)} description={t(ui.hero)} path="/">
-  <section class="hero-cover" style={`--tone:${heroPhoto.tone}`}>
-    <img class="hero-img" src={img(heroPhoto, "l")} alt={t(heroPhoto.alt)} fetchpriority="high" decoding="async" width="1600" height="898" />
+  <section class="hero-cover" style="--tone:#1b4a45">
+    <Pic photo={heroPhoto} lang={lang} eager class="hero-img" sizes="100vw" pos="50% 60%" />
     <div class="hero-shade"></div>
     <div class="wrap hero-inner">
       <p class="kicker script">Дніпропетровщина · Полтавщина</p>
@@ -30,7 +33,7 @@ const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
         <li><strong>UA · EN · NL</strong></li>
       </ul>
     </div>
-    <p class="photo-credit">{{uk:"Фото",en:"Photo",nl:"Foto"}[lang]}: {heroPhoto.author}, <a href={heroPhoto.page}>Wikimedia Commons</a>, {heroPhoto.license}</p>
+    <p class="photo-credit">{t(gl.photo)}: {heroPhoto.author}, <a href={heroPhoto.page}>Wikimedia Commons</a>, {heroPhoto.license}</p>
   </section>
   <div class="wrap">
     <section class="topics" aria-label={{uk:"Теми",en:"Topics",nl:"Onderwerpen"}[lang]}>
@@ -41,12 +44,28 @@ const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
       <a class="topic t-green" href={localePath(lang, "/videos/")}><b>{{uk:"Відеотека",en:"Videos",nl:"Video’s"}[lang]}</b><span>{{uk:"фільми про край",en:"films about the region",nl:"films over de streek"}[lang]}</span></a>
     </section>
     <Ornament class="divider" />
+  </div>
+  <section class="nature-band">
+    <div class="wrap">
+      <p class="kicker script">{{uk:"Від плавнів до степу",en:"From floodplain to steppe",nl:"Van uiterwaard tot steppe"}[lang]}</p>
+      <h2>{t(gl.title)}</h2>
+      <p class="lede">{t(gl.lead)}</p>
+    </div>
+    <div class="wrap wrap-bleed">
+      <Gallery photos={naturePhotos} lang={lang} variant="strip" filters id="home-gallery" />
+    </div>
+    <div class="wrap">
+      <p class="actions"><a class="btn" href={localePath(lang, "/nature/")}>{t(gl.more)}</a></p>
+      <p class="meta gallery-note">{t(gl.note)}</p>
+    </div>
+  </section>
+  <div class="wrap">
     <section class="section">
       <h2>{{uk:"Громади та місця",en:"Communities and places",nl:"Gemeenten en plaatsen"}[lang]}</h2>
       <div class="group-tiles">
         {groupOrder.map((g) => (
-          <a class="group-tile" style={`--tone:${covers[g].tone}`} href={localePath(lang, "/villages/") + "#g-" + g}>
-            <img src={img(covers[g], "s")} alt={t(covers[g].alt)} loading="lazy" decoding="async" width="640" height="360" />
+          <a class="group-tile" style={`--tone:${groupTone[g]}`} href={localePath(lang, "/villages/") + "#g-" + g}>
+            <Pic photo={groupCover(g)} lang={lang} sizes="(max-width: 700px) 50vw, 300px" />
             <span><b>{t(groupLabel[g])}</b><small>{villages.filter((v) => v.group === g).length} {{uk:"місць",en:"places",nl:"plaatsen"}[lang]}</small></span>
           </a>
         ))}

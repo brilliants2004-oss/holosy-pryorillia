@@ -9,8 +9,6 @@ const t = (value: Parameters<typeof pick>[0]) => pick(value, lang);
 ---
 <Base lang={lang} title={t(ui.villages)} description={t(ui.chooseLead)} path="/villages/">
   <div class="wrap">
-    <h1>{t(ui.villages)}</h1>
-    <p class="lede">{t(ui.chooseLead)}</p>
     <VillageBoard lang={lang} />
   </div>
 </Base>
