@@ -62,6 +62,7 @@ export const pageCover: Record<string, string> = {
   "/people/": "feather-grass",
   "/traditions/": "oril-autumn",
   "/community/": "storks-nest",
+  "/masters/": "sunflowers",
   "/videos/": "oril-sunset",
   "/poetry/": "misty-dawn",
   "/sources/": "oak-forest",

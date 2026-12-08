@@ -1,0 +1,150 @@
+---
+import Base from "../../layouts/Base.astro";
+import { masters, masterCategories } from "../../data/masters";
+import { tx, type L, type Lang } from "../../data/types";
+import { localePath } from "../../lib/urls";
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = (v: L) => v[lang];
+const ui = {
+  title: tx("Майстри та оголошення Царичанщини і Приорілля", "Makers & local ads of Tsarychanshchyna and Pryorillia", "Makers & lokale advertenties van Tsarychanshchyna en Pryorillia"),
+  lead: tx(
+    "Майстрині, рукодільниці, домашні продукти, ремонт і послуги — оголошення, які люди опублікували самі на відкритих майданчиках.",
+    "Craftswomen, needleworkers, home-made food, repairs and services — ads that people published themselves on public platforms.",
+    "Ambachtelijke makers, handwerksters, huisgemaakt voedsel, reparaties en diensten — advertenties die mensen zelf op openbare platforms plaatsten.",
+  ),
+  all: tx("Усі", "All", "Alles"),
+  phone: tx("Телефон (як в оголошенні):", "Phone (as written in the ad):", "Telefoon (zoals in de advertentie):"),
+  source: tx("Джерело", "Source", "Bron"),
+  seen: tx("переглянуто", "seen", "gezien"),
+  count: tx("оголошень", "ads", "advertenties"),
+  disclaimer: tx(
+    "Інформація взята з відкритих оголошень, які автори опублікували самі. Хочете змінити або прибрати — напишіть нам",
+    "The information comes from public ads that the authors published themselves. Want to change or remove an entry? Write to us.",
+    "De informatie komt uit openbare advertenties die de auteurs zelf hebben geplaatst. Wilt u iets wijzigen of laten verwijderen? Schrijf ons.",
+  ),
+  disclaimer2: tx(
+    "На кожній картці є посилання на оголошення-джерело. Телефон показуємо лише тоді, коли людина сама вказала його у своєму оголошенні. Без домашніх адрес, геоміток і приватних фото.",
+    "Every card links to the source ad. We show a phone number only when the person wrote it themselves in their ad. No home addresses, geotags or private photos.",
+    "Elke kaart linkt naar de bronadvertentie. We tonen alleen een telefoonnummer als de persoon het zelf in de advertentie heeft geschreven. Geen huisadressen, geotags of privéfoto’s.",
+  ),
+  ctaTitle: tx("Додати своє оголошення", "Add your own ad", "Plaats uw eigen advertentie"),
+  ctaText: tx(
+    "Ви майстер, майстриня, печете, тримаєте пасіку чи надаєте послуги в Царичанській або Могилівській громаді? Підготуйте своє оголошення — ми додамо його сюди після перевірки.",
+    "Are you a maker, baker, beekeeper or service provider in the Tsarychanka or Mohyliv hromada? Prepare your ad — we will add it here after review.",
+    "Bent u maker, bakker, imker of dienstverlener in de gemeente Tsarychanka of Mohyliv? Bereid uw advertentie voor — wij voegen die hier toe na controle.",
+  ),
+  ctaBtn: tx("Підготувати оголошення", "Prepare an ad", "Advertentie voorbereiden"),
+};
+const catById = Object.fromEntries(masterCategories.map((c) => [c.id, c]));
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
+---
+<Base lang={lang} title={t(ui.title)} description={t(ui.lead)} path="/masters/">
+  <div class="wrap masters" data-masters>
+    <p class="masters-count"><strong>{masters.length}</strong> {t(ui.count)}</p>
+    <div class="chips master-filters" role="group" aria-label={t(ui.title)}>
+      <button type="button" class="chip" data-mcat="all" aria-pressed="true">{t(ui.all)} <small>{masters.length}</small></button>
+      {masterCategories.map((c) => {
+        const n = masters.filter((m) => m.category === c.id).length;
+        return n > 0 && (
+          <button type="button" class="chip" data-mcat={c.id} aria-pressed="false">{c.icon} {t(c.label)} <small>{n}</small></button>
+        );
+      })}
+    </div>
+    <div class="masters-grid">
+      {masters.map((m) => {
+        const c = catById[m.category];
+        return (
+          <article class="m-card" data-cat={m.category}>
+            <div class="m-top">
+              <span class="tag">{c.icon} {t(c.label)}</span>
+              <span class="m-place">📍 {t(m.village)}</span>
+            </div>
+            <h2 class="m-name">{t(m.name)}</h2>
+            <p class="m-offer">{t(m.offer)}</p>
+            {m.phoneAsWritten && (
+              <p class="m-phone"><span aria-hidden="true">📞</span> <strong>{t(ui.phone)}</strong> {m.phoneAsWritten}</p>
+            )}
+            <p class="m-src">
+              {t(ui.source)}:{" "}
+              {m.sources.map((u, i) => (
+                <>
+                  {i > 0 && " · "}
+                  <a href={u} target="_blank" rel="noopener noreferrer nofollow">{host(u)}{m.sources.length > 1 ? ` #${i + 1}` : ""}</a>
+                </>
+              ))}
+              {" · "}{t(ui.seen)} <time datetime={m.dateSeen}>{m.dateSeen}</time>
+            </p>
+          </article>
+        );
+      })}
+    </div>
+    <aside class="note masters-note">
+      <p><strong>{t(ui.disclaimer)}</strong></p>
+      <p>{t(ui.disclaimer2)}</p>
+    </aside>
+    <section class="masters-cta">
+      <div>
+        <h2>{t(ui.ctaTitle)}</h2>
+        <p>{t(ui.ctaText)}</p>
+      </div>
+      <a class="btn gold" href={localePath(lang, "/community/")}>{t(ui.ctaBtn)}</a>
+    </section>
+  </div>
+</Base>
+<style>
+  .masters { padding-bottom: 2rem; }
+  .masters-count { color: var(--muted); margin: 1.2rem 0 0; }
+  .master-filters { margin: 0.6rem 0 1.2rem; }
+  .chip {
+    font: inherit; font-size: 0.95rem; cursor: pointer; color: var(--ink);
+    background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+    padding: 0.35rem 0.85rem; box-shadow: 0 1px 3px rgba(0,0,0,.04); transition: background .15s, color .15s;
+  }
+  .chip small { opacity: .7; }
+  .chip[aria-pressed="true"] { background: var(--river); color: #fff; border-color: var(--river); }
+  .masters-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .m-card {
+    position: relative; display: flex; flex-direction: column; gap: .45rem;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.15rem 1.15rem 1rem; overflow: hidden; box-shadow: var(--shadow);
+    transition: transform .18s, box-shadow .18s;
+  }
+  .m-card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 5px;
+    background: linear-gradient(90deg, var(--river-2), var(--gold), var(--red));
+  }
+  .m-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; flex-wrap: wrap; margin-top: .2rem; }
+  .m-place { color: var(--muted); font-size: .85rem; }
+  .m-name { font-family: var(--serif); font-size: 1.3rem; margin: .15rem 0 0; color: var(--river); line-height: 1.2; }
+  .m-offer { margin: 0; }
+  .m-phone { margin: 0; font-size: .95rem; color: var(--clay); }
+  .m-src { margin: auto 0 0; padding-top: .45rem; border-top: 1px dashed var(--line); font-size: .85rem; color: var(--muted); }
+  .masters-note { margin: 2rem 0 1rem; }
+  .masters-note p { margin: .25rem 0; }
+  .masters-cta {
+    margin: 1rem 0 0; padding: clamp(1.1rem, 3vw, 1.6rem); border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--river), var(--river-2)); color: #fff;
+    display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+  }
+  .masters-cta h2 { font-family: var(--serif); margin: 0 0 .3rem; font-size: clamp(1.3rem, 3vw, 1.7rem); }
+  .masters-cta p { margin: 0; max-width: 40rem; opacity: .95; }
+  @media (max-width: 900px) { .masters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) {
+    .masters-grid { grid-template-columns: 1fr; }
+    .masters-cta .btn { width: 100%; text-align: center; }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-masters]").forEach((root) => {
+    const chips = root.querySelectorAll<HTMLButtonElement>("[data-mcat]");
+    chips.forEach((chip) => chip.addEventListener("click", () => {
+      const cat = chip.dataset.mcat;
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      root.querySelectorAll<HTMLElement>(".m-card").forEach((card) => {
+        card.hidden = cat !== "all" && card.dataset.cat !== cat;
+      });
+    }));
+  });
+</script>
